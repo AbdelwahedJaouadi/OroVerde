@@ -22,14 +22,14 @@ const media = (
   caption: { fr, ar, en },
 });
 
-/** Accueil — image principale fournie dans le dossier images. */
+/** Accueil — image principale d’origine avec les bouteilles sur la ligne de conditionnement. */
 export const HOME_HERO_IMAGE: GalleryMediaItem = {
-  id: 'home-hero-img1',
-  src: '/images/Img1.PNG',
+  id: 'home-hero-img8925',
+  src: '/images/IMG_8925.jpg',
   alt: {
-    fr: 'Image principale Oro Verde',
-    ar: 'الصورة الرئيسية لأوروفردي',
-    en: 'Oro Verde homepage image',
+    fr: 'Bouteilles d’huile d’olive sur la ligne de conditionnement',
+    ar: 'قوارير زيت الزيتون على خط التعبئة',
+    en: 'Olive oil bottles on the packaging line',
   },
   caption: {
     fr: 'Oro Verde — Huile d’olive',
