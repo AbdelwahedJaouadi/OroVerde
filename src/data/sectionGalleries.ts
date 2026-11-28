@@ -7,122 +7,134 @@ export interface GalleryMediaItem {
   caption: Record<Language, string>;
 }
 
-/** Accueil — Hero principal : bouteilles et oliveraies */
-export const HOME_HERO_IMAGE: GalleryMediaItem = {
-  id: 'home-hero-bottles',
-  src: '/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg',
-  alt: {
-    fr: 'Bouteilles d’huile d’olive Oro Verde face aux oliveraies',
-    ar: 'قوارير زيت الزيتون أوروفردي أمام بساتين الزيتون',
-    en: 'Oro Verde olive oil bottles overlooking Mediterranean olive groves',
-  },
-  caption: {
-    fr: 'Cuvées Oro Verde au cœur du domaine',
-    ar: 'إصدارات أوروفردي في قلب الضيعة',
-    en: 'Oro Verde bottles at the estate',
-  },
-};
+const image = (number: number) => `/images/IMG_${number}.jpg`;
 
-/** Huile d’olive — Huile et présentation culinaire */
+const media = (
+  id: string,
+  number: number,
+  fr: string,
+  ar: string,
+  en: string,
+): GalleryMediaItem => ({
+  id,
+  src: image(number),
+  alt: { fr, ar, en },
+  caption: { fr, ar, en },
+});
+
+/** Accueil — image principale montrant les bouteilles sur la ligne de conditionnement. */
+export const HOME_HERO_IMAGE: GalleryMediaItem = media(
+  'home-hero-bottles',
+  8925,
+  'Bouteilles d’huile d’olive sur la ligne de conditionnement',
+  'قوارير زيت الزيتون على خط التعبئة',
+  'Olive oil bottles on the bottling line',
+);
+
+/** Huile d’olive — contrôle, analyse et dégustation de l’huile. */
 export const OLIVE_OIL_GALLERY: GalleryMediaItem[] = [
-  {
-    id: 'olive-oil-presentation-pour',
-    src: '/src/assets/images/gallery_olive_oil_pour_1795874813937.jpg',
-    alt: {
-      fr: 'Présentation et dégustation d’huile d’olive vierge extra dorée',
-      ar: 'تقديم وتذوق زيت الزيتون البكر الممتاز الذهبي',
-      en: 'Golden-emerald extra virgin olive oil poured into tasting dish',
-    },
-    caption: {
-      fr: 'Présentation à la dégustation — robe dorée et reflets verts',
-      ar: 'تقديم الزيت للتذوق — لون ذهبي بلمسات خضراء',
-      en: 'Tasting presentation — golden hue with green highlights',
-    },
-  },
+  media('oil-lab-refractometer', 8916,
+    'Contrôle de la qualité de l’huile au laboratoire',
+    'فحص جودة الزيت في المختبر',
+    'Olive oil quality testing in the laboratory'),
+  media('oil-tasting', 8917,
+    'Échantillon d’huile d’olive préparé pour la dégustation',
+    'عينة زيت زيتون محضّرة للتذوق',
+    'Olive oil sample prepared for tasting'),
+  media('oil-lab-analysis', 8918,
+    'Analyse d’échantillons d’huile dans le laboratoire',
+    'تحليل عينات الزيت داخل المختبر',
+    'Oil samples being analysed in the laboratory'),
+  media('oil-quality-analysis', 8919,
+    'Analyse physique et contrôle des échantillons d’huile',
+    'التحليل الفيزيائي ومراقبة عينات الزيت',
+    'Physical analysis and testing of oil samples'),
 ];
 
-/** Récolte des olives — Oliviers, olives et cueillette */
+/** Récolte et réception — olives sur convoyeur, réception et tri. */
 export const HARVEST_GALLERY: GalleryMediaItem[] = [
-  {
-    id: 'harvest-grove-crates',
-    src: '/src/assets/images/gallery_olive_harvest_1795874815066.jpg',
-    alt: {
-      fr: 'Récolte manuelle des olives sur les oliviers en caisses ajourées',
-      ar: 'القطف اليدوي للزيتون من الأشجار في صناديق مهواة',
-      en: 'Hand-harvesting fresh olives into ventilated slatted crates',
-    },
-    caption: {
-      fr: 'Cueillette sélective dans les vergers d’oliviers',
-      ar: 'القطف اليدوي في بساتين الزيتون',
-      en: 'Selective hand harvest in the olive groves',
-    },
-  },
+  media('harvest-olive-conveyor', 8907,
+    'Olives acheminées sur le convoyeur de réception',
+    'ثمار الزيتون على ناقل الاستقبال',
+    'Olives moving along the intake conveyor'),
+  media('harvest-intake', 8910,
+    'Réception des olives dans une trémie de collecte',
+    'استقبال الزيتون في حوض التجميع',
+    'Olives received in an intake hopper'),
+  media('harvest-sorting', 8914,
+    'Opérateur surveillant le tri et le nettoyage des olives',
+    'عامل يراقب فرز الزيتون وتنظيفه',
+    'Operator monitoring olive sorting and cleaning'),
 ];
 
-/** Fabrication — Moulin et extraction mécanique à froid */
+/** Fabrication — équipements de séparation, extraction et conduite du moulin. */
 export const FABRICATION_GALLERY: GalleryMediaItem[] = [
-  {
-    id: 'fabrication-cold-extraction',
-    src: '/src/assets/images/gallery_mill_fabrication_1795874814887.jpg',
-    alt: {
-      fr: 'Ligne d’extraction mécanique à froid en acier inoxydable au moulin',
-      ar: 'خط الاستخلاص الميكانيكي على البارد بالفولاذ المقاوم للصدأ',
-      en: 'Stainless steel cold extraction line inside the olive mill',
-    },
-    caption: {
-      fr: 'Extraction continue à froid (< 24°C) au moulin',
-      ar: 'الاستخلاص المستمر على البارد (< 24°م) داخل المعصرة',
-      en: 'Continuous cold extraction (< 24°C) at the mill',
-    },
-  },
-  {
-    id: 'fabrication-mill-baskets',
-    src: '/src/assets/images/story_mill_harvest_1795829071703.jpg',
-    alt: {
-      fr: 'Réception et broyage des olives fraîchement cueillies au moulin',
-      ar: 'استقبال وطحن ثمار الزيتون الطازجة داخل المعصرة',
-      en: 'Freshly harvested olive baskets at the stone mill',
-    },
-    caption: {
-      fr: 'Réception des lots le jour même et meule du moulin',
-      ar: 'استقبال الثمار في نفس اليوم والطحن داخل المعصرة',
-      en: 'Same-day batch intake and mill pressing',
-    },
-  },
+  media('mill-processing-line', 8906,
+    'Ligne industrielle de traitement des olives',
+    'خط صناعي لمعالجة الزيتون',
+    'Industrial olive processing line'),
+  media('mill-decanter', 8908,
+    'Équipement de séparation au moulin',
+    'معدات الفصل داخل المعصرة',
+    'Separation equipment at the mill'),
+  media('mill-separator', 8911,
+    'Séparateur centrifuge utilisé dans le processus d’extraction',
+    'فاصل بالطرد المركزي ضمن عملية الاستخلاص',
+    'Centrifugal separator used in the extraction process'),
+  media('mill-pieralisi', 8913,
+    'Équipement industriel Pieralisi de traitement de l’huile',
+    'معدات صناعية لمعالجة الزيت',
+    'Pieralisi industrial olive oil processing equipment'),
+  media('mill-production-floor', 8920,
+    'Opérateurs travaillant sur la ligne de production',
+    'عمال يشرفون على خط الإنتاج',
+    'Operators working on the production line'),
+  media('mill-technician', 8921,
+    'Technicien contrôlant les équipements du moulin',
+    'فني يراقب معدات المعصرة',
+    'Technician inspecting mill equipment'),
+  media('mill-press', 8923,
+    'Opérateur devant une machine de traitement au moulin',
+    'عامل أمام آلة معالجة داخل المعصرة',
+    'Operator beside a processing machine at the mill'),
+  media('mill-automated-line', 8924,
+    'Vue générale des équipements de production',
+    'مشهد عام لمعدات الإنتاج',
+    'Overview of the production equipment'),
+  media('mill-extraction-equipment', 8926,
+    'Équipement de traitement et d’extraction au moulin',
+    'معدات المعالجة والاستخلاص في المعصرة',
+    'Processing and extraction equipment at the mill'),
+  media('mill-control-operator', 8928,
+    'Opérateur pilotant une machine de production',
+    'عامل يشغّل آلة الإنتاج',
+    'Operator running a production machine'),
 ];
 
-/** Emballage — Bouteilles, coffrets et cartons d’expédition */
+/** Emballage — remplissage et présentation des bouteilles. */
 export const PACKAGING_GALLERY: GalleryMediaItem[] = [
-  {
-    id: 'packaging-bottles-cartons',
-    src: '/src/assets/images/gallery_packaging_cartons_1795874816616.jpg',
-    alt: {
-      fr: 'Bouteilles calées en alvéoles moulées et cartons d’expédition renforcés',
-      ar: 'قوارير معبأة في فواصل واقية وصناديق كرتون مخصصة للشحن',
-      en: 'Olive oil bottles secured with molded dividers inside kraft shipping cartons',
-    },
-    caption: {
-      fr: 'Conditionnement antichoc et cartons d’exportation',
-      ar: 'تعبئة محمية وكراتين مخصصة للتصدير',
-      en: 'Protective bottle inserts and export shipping cartons',
-    },
-  },
+  media('packaging-filling', 8922,
+    'Remplissage automatisé des bouteilles d’huile',
+    'تعبئة قوارير الزيت آلياً',
+    'Automated filling of olive oil bottles'),
+  media('packaging-bottles', 8927,
+    'Ligne de conditionnement et de présentation des bouteilles',
+    'خط توضيب وعرض القوارير',
+    'Bottle packaging and presentation line'),
 ];
 
-/** À propos — L’entreprise et le domaine du moulin */
+/** À propos — installations et espaces de stockage. */
 export const ABOUT_GALLERY: GalleryMediaItem[] = [
-  {
-    id: 'about-estate-mill',
-    src: '/src/assets/images/gallery_about_estate_1795874817115.jpg',
-    alt: {
-      fr: 'Domaine en pierre et huilerie Oro Verde entourés d’oliveraies en terrasses',
-      ar: 'مبنى المعصرة الحجري أوروفردي وسط مدرجات الزيتون',
-      en: 'Oro Verde stone olive mill estate surrounded by terraced groves',
-    },
-    caption: {
-      fr: 'Le domaine et l’huilerie familiale Oro Verde',
-      ar: 'مقر ومعصرة أوروفردي العائلية',
-      en: 'The Oro Verde estate and family olive mill',
-    },
-  },
+  media('about-storage-aisle', 8909,
+    'Cuves inoxydables dans l’espace de stockage',
+    'خزانات من الفولاذ المقاوم للصدأ في فضاء التخزين',
+    'Stainless steel tanks in the storage area'),
+  media('about-storage-tanks', 8912,
+    'Grandes cuves de stockage en acier inoxydable',
+    'خزانات تخزين كبيرة من الفولاذ المقاوم للصدأ',
+    'Large stainless steel storage tanks'),
+  media('about-facility', 8915,
+    'Allée entre les cuves de stockage de l’huilerie',
+    'ممر بين خزانات تخزين المعصرة',
+    'Aisle between the mill storage tanks'),
 ];
