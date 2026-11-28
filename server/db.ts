@@ -722,15 +722,15 @@ function createInitialData(): DatabaseSchema {
   const siteSettings: SiteSettings = {
     brandName: 'Oro Verde',
     companyLegalName: 'Oro Verde Huilerie SARL',
-    email: 'contact@oroverde-mill.example',
-    phone: '+216 73 000 410',
-    whatsapp: '+21673000410',
+    email: 'Abdelwehed@gmail.com',
+    phone: '+21698686428',
+    whatsapp: '+21698686428',
     millAddress: {
-      fr: 'Route des Oliviers Km 4, Domaine El Fahs / Sahel, Tunisie',
-      ar: 'طريق الزيتون كلم 4، ضيعة الفحص / الساحل، تونس',
-      en: 'Olive Grove Road Km 4, El Fahs / Sahel Estate, Tunisia',
+      fr: 'Meknassy, gouvernorat de Sidi Bouzid, Tunisie',
+      ar: 'المكناسي، ولاية سيدي بوزيد، تونس',
+      en: 'Meknassy, Sidi Bouzid Governorate, Tunisia',
     },
-    millCoordinates: { lat: 35.8256, lng: 10.6084 },
+    millCoordinates: { lat: 34.672436, lng: 9.590324 },
     socialLinks: {
       instagram: 'https://instagram.com',
       facebook: 'https://facebook.com',
@@ -787,16 +787,47 @@ export function getDb(): DatabaseSchema {
     try {
       const raw = fs.readFileSync(DB_FILE, 'utf8');
       const parsed = JSON.parse(raw) as DatabaseSchema;
-      let imagesNormalized = false;
+      let dataNormalized = false;
       for (const product of parsed.products || []) {
         const expected = SEEDED_PRODUCT_IMAGES[product.id];
         if (expected && JSON.stringify(product.images) !== JSON.stringify(expected)) {
           product.images = [...expected];
-          imagesNormalized = true;
+          dataNormalized = true;
         }
       }
+
+      // Migrate only the original placeholder contact details; preserve any
+      // contact information that an administrator has already customized.
+      const settings = parsed.siteSettings;
+      if (settings) {
+        if (settings.email === 'contact@oroverde-mill.example') {
+          settings.email = 'Abdelwehed@gmail.com';
+          dataNormalized = true;
+        }
+        if (settings.phone === '+216 73 000 410') {
+          settings.phone = '+21698686428';
+          dataNormalized = true;
+        }
+        if (settings.whatsapp === '+21673000410') {
+          settings.whatsapp = '+21698686428';
+          dataNormalized = true;
+        }
+        if (settings.millCoordinates?.lat === 35.8256 && settings.millCoordinates?.lng === 10.6084) {
+          settings.millCoordinates = { lat: 34.672436, lng: 9.590324 };
+          dataNormalized = true;
+        }
+        if (settings.millAddress?.fr === 'Route des Oliviers Km 4, Domaine El Fahs / Sahel, Tunisie') {
+          settings.millAddress = {
+            fr: 'Meknassy, gouvernorat de Sidi Bouzid, Tunisie',
+            ar: 'المكناسي، ولاية سيدي بوزيد، تونس',
+            en: 'Meknassy, Sidi Bouzid Governorate, Tunisia',
+          };
+          dataNormalized = true;
+        }
+      }
+
       cachedDb = parsed;
-      if (imagesNormalized) {
+      if (dataNormalized) {
         saveDb(cachedDb);
       }
       return cachedDb;
