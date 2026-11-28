@@ -90,11 +90,6 @@ export const HomeView: React.FC = () => {
           </div>
         </div>
 
-        <img
-          src="/images/logo2.PNG"
-          alt="Oro Verde"
-          className="pointer-events-none absolute right-2 top-1/2 z-20 h-auto w-[clamp(160px,26vw,420px)] -translate-y-1/2 object-contain drop-shadow-2xl sm:right-4 lg:right-8"
-        />
       </section>
 
       {/* 3-Column Mill Provenance Strip */}
