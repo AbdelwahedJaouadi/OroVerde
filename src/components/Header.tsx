@@ -100,9 +100,10 @@ export const Header: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="font-display text-2xl sm:text-[26px] font-semibold tracking-tight text-[#182018] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#283D2B]"
+          className="inline-flex items-center gap-2 font-display text-2xl sm:text-[26px] font-semibold tracking-tight text-[#182018] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#283D2B]"
         >
-          Oro Verde
+          <img src="/images/logo2.PNG" alt="" className="h-11 sm:h-12 w-auto max-w-[88px] object-contain" />
+          <span>Oro Verde</span>
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}
