@@ -1,0 +1,6 @@
+{
+  "name": "Oro Verde – Huilerie & Boutique Internationale",
+  "description": "Boutique en ligne officielle d'Oro Verde : huiles d'olive vierge extra, récoltes précoces et coffrets cadeaux expédiés en Tunisie, au Canada et à l'international.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

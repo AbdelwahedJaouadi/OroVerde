@@ -1,0 +1,293 @@
+import React, { useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import { useApp } from '../context/AppContext.tsx';
+import { ProductCard } from './ProductCard.tsx';
+import { ResilientImage } from './ResilientImage.tsx';
+
+export const HomeView: React.FC = () => {
+  const { language, bootstrap, navigate, t } = useApp();
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
+  const [newsletterError, setNewsletterError] = useState('');
+
+  const products = bootstrap?.products || [];
+  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 3);
+  const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 3);
+  const zones = bootstrap?.shippingZones || [];
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewsletterStatus('submitting');
+    setNewsletterError('');
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail, language }),
+      });
+      if (!res.ok) {
+        const data = (await res.json()) as { error?: string };
+        setNewsletterError(data.error || 'Error');
+        setNewsletterStatus('error');
+        return;
+      }
+      setNewsletterStatus('done');
+      setNewsletterEmail('');
+    } catch {
+      setNewsletterStatus('error');
+      setNewsletterError('Network error');
+    }
+  };
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="relative bg-[#182018] text-[#FAF9F6] overflow-hidden">
+        <div className="absolute inset-0">
+          <ResilientImage
+            src="/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg"
+            alt="Oro Verde Olive Oil Mill & Groves"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/90 via-[#111912]/55 to-[#111912]/25" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-36">
+          <div className="max-w-2xl space-y-6">
+            <p className="text-xs sm:text-sm font-medium text-[#E3C987] tracking-wide">
+              {t.hero.kicker}
+            </p>
+            <h1
+              className="font-display font-semibold text-white leading-[1.08] tracking-tight"
+              style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
+            >
+              {t.hero.headline}
+            </h1>
+            <p className="text-base sm:text-lg text-[#EAE5DA] leading-relaxed max-w-xl">
+              {t.hero.subheadline}
+            </p>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate('/shop')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#9A7B3E] hover:bg-[#856832] text-white text-sm font-semibold rounded-md transition-colors cursor-pointer min-h-[44px]"
+              >
+                <span>{t.hero.ctaPrimary}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/story')}
+                className="px-5 py-3.5 text-sm font-medium text-[#FAF9F6] border border-white/30 hover:border-white/70 rounded-md transition-colors cursor-pointer min-h-[44px]"
+              >
+                {t.hero.ctaSecondary}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3-Column Mill Provenance Strip */}
+      <section className="bg-white border-b border-[#E6E1D6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:divide-x md:rtl:divide-x-reverse divide-[#E6E1D6]">
+          <div className="md:pe-6">
+            <h2 className="text-sm font-semibold text-[#182018]">{t.hero.pillar1Title}</h2>
+            <p className="mt-1 text-sm text-[#5B6358] leading-relaxed">{t.hero.pillar1Body}</p>
+          </div>
+          <div className="md:px-6">
+            <h2 className="text-sm font-semibold text-[#182018]">{t.hero.pillar2Title}</h2>
+            <p className="mt-1 text-sm text-[#5B6358] leading-relaxed">{t.hero.pillar2Body}</p>
+          </div>
+          <div className="md:ps-6">
+            <h2 className="text-sm font-semibold text-[#182018]">{t.hero.pillar3Title}</h2>
+            <p className="mt-1 text-sm text-[#5B6358] leading-relaxed">{t.hero.pillar3Body}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Collection */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">
+              {t.home.featuredTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-[#5B6358] max-w-2xl">
+              {t.home.featuredSubtitle}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/shop')}
+            className="text-sm font-medium text-[#283D2B] hover:text-[#182018] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+          >
+            {t.home.viewAll}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Craftsmanship & Production Process (Split Editorial Section) */}
+      <section className="bg-[#F4F1EA] border-y border-[#E6E1D6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div className="lg:col-span-5 rounded-lg overflow-hidden border border-[#E6E1D6] bg-white">
+            <ResilientImage
+              src="/src/assets/images/story_mill_harvest_1795829071703.jpg"
+              alt="Oro Verde Olive Harvest & Stone Mill"
+              className="w-full h-72 lg:h-full object-cover"
+            />
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
+            <div className="space-y-3">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">
+                {t.home.whyTitle}
+              </h2>
+              <p className="text-base text-[#5B6358]">{t.home.whySubtitle}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {t.home.whyPoints.map((pt, idx) => (
+                <div key={idx} className="bg-white border border-[#E6E1D6] rounded-lg p-5 space-y-2">
+                  <h3 className="text-sm font-semibold text-[#182018]">{pt.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#5B6358] leading-relaxed">{pt.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-4 pt-2 border-t border-[#E6E1D6]">
+              <h3 className="text-base font-semibold text-[#182018]">{t.home.processTitle}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {t.home.processSteps.map((step) => (
+                  <div key={step.step} className="flex items-start gap-3">
+                    <span className="font-mono text-xs font-semibold text-[#9A7B3E] pt-0.5 tabular-nums">
+                      {step.step}.
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold text-[#182018]">{step.title}</div>
+                      <div className="text-xs text-[#5B6358] leading-relaxed">{step.body}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Best Sellers */}
+      {bestSellers.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">
+              {t.home.bestSellersTitle}
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigate('/shop')}
+              className="text-sm font-medium text-[#283D2B] underline underline-offset-4 cursor-pointer"
+            >
+              {t.home.viewAll}
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {bestSellers.map((product) => (
+              <ProductCard key={`bs-${product.id}`} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Testimonials & International Delivery */}
+      <section className="bg-white border-t border-[#E6E1D6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-14">
+          <div className="space-y-6">
+            <h2 className="font-display text-3xl font-semibold text-[#182018]">
+              {t.home.testimonialsTitle}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {t.home.testimonials.map((item, idx) => (
+                <blockquote
+                  key={idx}
+                  className="bg-[#FAF9F6] border border-[#E6E1D6] rounded-lg p-6 flex flex-col justify-between gap-4"
+                >
+                  <p className="text-sm text-[#182018] leading-relaxed">{item.quote}</p>
+                  <footer className="text-xs text-[#5B6358]">
+                    <div className="font-semibold text-[#182018]">{item.author}</div>
+                    <div>{item.role}</div>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-[#E6E1D6] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 space-y-3">
+              <h2 className="font-display text-3xl font-semibold text-[#182018]">
+                {t.home.deliveryTitle}
+              </h2>
+              <p className="text-sm text-[#5B6358] leading-relaxed">{t.home.deliverySubtitle}</p>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {zones.map((z) => (
+                <div key={z.id} className="border border-[#E6E1D6] rounded-lg p-4 space-y-2 bg-[#FAF9F6]">
+                  <div className="text-sm font-semibold text-[#182018]">{z.name[language]}</div>
+                  <div className="text-xs text-[#5B6358]">
+                    {z.methods[0]?.estimatedDaysLabel[language]}
+                  </div>
+                  <p className="text-[11px] text-[#788074] leading-relaxed">
+                    {z.customsNotice[language]}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div className="bg-[#283D2B] text-[#FAF9F6] rounded-lg p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                {t.home.newsletterTitle}
+              </h2>
+              <p className="text-sm text-[#D5CEBF]">{t.home.newsletterSubtitle}</p>
+            </div>
+            <div className="lg:col-span-5">
+              {newsletterStatus === 'done' ? (
+                <div className="flex items-center gap-2 text-sm text-[#E3C987]">
+                  <Check className="w-4 h-4 shrink-0" />
+                  <span>{t.home.newsletterSuccess}</span>
+                </div>
+              ) : (
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder={t.home.newsletterPlaceholder}
+                    className="flex-1 px-4 py-2.5 rounded-md bg-white text-[#182018] text-sm focus:outline-none min-h-[44px]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={newsletterStatus === 'submitting'}
+                    className="px-5 py-2.5 bg-[#9A7B3E] hover:bg-[#856832] text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+                  >
+                    {t.home.newsletterBtn}
+                  </button>
+                </form>
+              )}
+              {newsletterStatus === 'error' && (
+                <p className="mt-2 text-xs text-red-200">{newsletterError}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
