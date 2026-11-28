@@ -22,19 +22,19 @@ const media = (
   caption: { fr, ar, en },
 });
 
-/** Accueil — image principale d’origine avec les bouteilles sur la ligne de conditionnement. */
+/** Accueil — Hero principal : bouteilles et oliveraies */
 export const HOME_HERO_IMAGE: GalleryMediaItem = {
-  id: 'home-hero-img8925',
-  src: '/images/IMG_8925.jpg',
+  id: 'home-hero-bottles',
+  src: '/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg',
   alt: {
-    fr: 'Bouteilles d’huile d’olive sur la ligne de conditionnement',
-    ar: 'قوارير زيت الزيتون على خط التعبئة',
-    en: 'Olive oil bottles on the packaging line',
+    fr: 'Bouteilles d’huile d’olive Oro Verde face aux oliveraies',
+    ar: 'قوارير زيت الزيتون أوروفردي أمام بساتين الزيتون',
+    en: 'Oro Verde olive oil bottles overlooking Mediterranean olive groves',
   },
   caption: {
-    fr: 'Oro Verde — Huile d’olive',
-    ar: 'أوروفردي — زيت الزيتون',
-    en: 'Oro Verde — Olive Oil',
+    fr: 'Cuvées Oro Verde au cœur du domaine',
+    ar: 'إصدارات أوروفردي في قلب الضيعة',
+    en: 'Oro Verde bottles at the estate',
   },
 };
 
