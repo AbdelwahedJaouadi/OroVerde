@@ -22,14 +22,21 @@ const media = (
   caption: { fr, ar, en },
 });
 
-/** Accueil — image principale montrant les bouteilles sur la ligne de conditionnement. */
-export const HOME_HERO_IMAGE: GalleryMediaItem = media(
-  'home-hero-bottles',
-  8925,
-  'Bouteilles d’huile d’olive sur la ligne de conditionnement',
-  'قوارير زيت الزيتون على خط التعبئة',
-  'Olive oil bottles on the bottling line',
-);
+/** Accueil — image principale fournie dans le dossier images. */
+export const HOME_HERO_IMAGE: GalleryMediaItem = {
+  id: 'home-hero-img1',
+  src: '/images/Img1.PNG',
+  alt: {
+    fr: 'Image principale Oro Verde',
+    ar: 'الصورة الرئيسية لأوروفردي',
+    en: 'Oro Verde homepage image',
+  },
+  caption: {
+    fr: 'Oro Verde — Huile d’olive',
+    ar: 'أوروفردي — زيت الزيتون',
+    en: 'Oro Verde — Olive Oil',
+  },
+};
 
 /** Huile d’olive — contrôle, analyse et dégustation de l’huile. */
 export const OLIVE_OIL_GALLERY: GalleryMediaItem[] = [
