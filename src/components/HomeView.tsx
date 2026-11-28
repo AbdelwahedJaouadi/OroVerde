@@ -44,50 +44,57 @@ export const HomeView: React.FC = () => {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative bg-[#182018] text-[#FAF9F6] overflow-hidden">
+      {/* Full-screen Accueil hero: show the complete original image without cropping. */}
+      <section className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#182018] text-[#FAF9F6]">
         <div className="absolute inset-0">
           <ResilientImage
             src={HOME_HERO_IMAGE.src}
             alt={HOME_HERO_IMAGE.alt[language]}
-            className="w-full h-full object-contain object-center"
+            className="h-full w-full object-contain object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/90 via-[#111912]/55 to-[#111912]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#111912]/75 via-[#111912]/25 to-[#111912]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/55 via-transparent to-[#111912]/15" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-36">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-5 py-24 sm:px-10 lg:px-16">
           <div className="max-w-2xl space-y-6">
-            <p className="text-xs sm:text-sm font-medium text-[#E3C987] tracking-wide">
+            <p className="text-xs font-medium tracking-wide text-[#E3C987] sm:text-sm">
               {t.hero.kicker}
             </p>
             <h1
-              className="font-display font-semibold text-white leading-[1.08] tracking-tight"
+              className="font-display font-semibold leading-[1.08] tracking-tight text-white"
               style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
             >
               {t.hero.headline}
             </h1>
-            <p className="text-base sm:text-lg text-[#EAE5DA] leading-relaxed max-w-xl">
+            <p className="max-w-xl text-base leading-relaxed text-[#EAE5DA] sm:text-lg">
               {t.hero.subheadline}
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
                 onClick={() => navigate('/shop')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#9A7B3E] hover:bg-[#856832] text-white text-sm font-semibold rounded-md transition-colors cursor-pointer min-h-[44px]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#9A7B3E] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#856832]"
               >
                 <span>{t.hero.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/production')}
-                className="px-5 py-3.5 text-sm font-medium text-[#FAF9F6] border border-white/30 hover:border-white/70 rounded-md transition-colors cursor-pointer min-h-[44px]"
+                className="min-h-[44px] cursor-pointer rounded-md border border-white/30 px-5 py-3.5 text-sm font-medium text-[#FAF9F6] transition-colors hover:border-white/70"
               >
                 {t.hero.ctaSecondary}
               </button>
             </div>
           </div>
         </div>
+
+        <img
+          src="/images/logo2.PNG"
+          alt="Oro Verde"
+          className="pointer-events-none absolute right-5 top-1/2 z-20 h-auto w-[clamp(110px,18vw,290px)] -translate-y-1/2 object-contain drop-shadow-2xl sm:right-8 lg:right-14"
+        />
       </section>
 
       {/* 3-Column Mill Provenance Strip */}
