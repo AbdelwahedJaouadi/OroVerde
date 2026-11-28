@@ -27,3 +27,14 @@
    - Point Stripe webhook settings to `https://your-domain.com/api/webhooks/stripe` for events `checkout.session.completed`, `checkout.session.expired`, and `payment_intent.payment_failed`.
 4. **Verify Tax & Legal Pages**:
    - Review all 6 legal pages and Canadian/Tunisian/International tax rates in `/admin` with a qualified accountant and legal counsel before accepting live orders.
+
+
+## 4. Contact Form Email Delivery (Resend)
+The public contact form stores every valid message first, then sends an email through Resend. The form reports success only after Resend accepts the email request. If delivery is not configured or Resend rejects the request, the message remains stored and the visitor sees an explicit warning.
+
+Set these server-side environment variables in Render (never commit API keys):
+- `RESEND_API_KEY`: API key created in Resend.
+- `CONTACT_EMAIL_TO`: destination inbox (defaults to the site's configured contact email; currently `Abdelwehed@gmail.com`).
+- `CONTACT_EMAIL_FROM`: sender identity on a domain verified in Resend, for example `Oro Verde <contact@your-domain.com>`.
+
+Before testing, verify the sending domain in Resend and publish the DNS records Resend provides. The visitor's email is set as Reply-To, so the team can reply directly.
