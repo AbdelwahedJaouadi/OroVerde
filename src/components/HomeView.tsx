@@ -50,7 +50,7 @@ export const HomeView: React.FC = () => {
           <ResilientImage
             src={HOME_HERO_IMAGE.src}
             alt={HOME_HERO_IMAGE.alt[language]}
-            className="h-full w-full object-contain object-center"
+            className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#111912]/75 via-[#111912]/25 to-[#111912]/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/55 via-transparent to-[#111912]/15" />
@@ -93,7 +93,7 @@ export const HomeView: React.FC = () => {
         <img
           src="/images/logo2.PNG"
           alt="Oro Verde"
-          className="pointer-events-none absolute right-5 top-1/2 z-20 h-auto w-[clamp(110px,18vw,290px)] -translate-y-1/2 object-contain drop-shadow-2xl sm:right-8 lg:right-14"
+          className="pointer-events-none absolute right-2 top-1/2 z-20 h-auto w-[clamp(160px,26vw,420px)] -translate-y-1/2 object-contain drop-shadow-2xl sm:right-4 lg:right-8"
         />
       </section>
 
