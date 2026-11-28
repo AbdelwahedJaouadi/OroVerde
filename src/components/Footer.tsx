@@ -119,15 +119,6 @@ export const Footer: React.FC = () => {
                 {t.nav.contact}
               </button>
             </p>
-            <p className="pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('/admin')}
-                className="text-xs text-[#9AA396] hover:text-white cursor-pointer"
-              >
-                {t.footer.adminAccess}
-              </button>
-            </p>
           </div>
         </div>
       </div>
