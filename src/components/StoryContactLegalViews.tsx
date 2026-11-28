@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
-import { ResilientImage } from './ResilientImage.tsx';
+import {
+  ABOUT_GALLERY,
+  FABRICATION_GALLERY,
+  HARVEST_GALLERY,
+  PACKAGING_GALLERY,
+} from '../data/sectionGalleries.ts';
+import { SectionGallery } from './SectionGallery.tsx';
 
 export const StoryView: React.FC = () => {
   const { t } = useApp();
@@ -16,12 +22,8 @@ export const StoryView: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-        <div className="lg:col-span-6 rounded-lg overflow-hidden border border-[#E6E1D6] bg-white">
-          <ResilientImage
-            src="/src/assets/images/story_mill_harvest_1795829071703.jpg"
-            alt="Oro Verde Mill Harvest"
-            className="w-full h-80 lg:h-full object-cover"
-          />
+        <div className="lg:col-span-6">
+          <SectionGallery items={ABOUT_GALLERY} variant="fill" />
         </div>
         <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
           <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2">
@@ -47,6 +49,105 @@ export const StoryView: React.FC = () => {
             <p className="text-sm text-[#5B6358] leading-relaxed">{s.body}</p>
           </div>
         ))}
+      </div>
+    </div>
+  );
+};
+
+export const ProductionView: React.FC = () => {
+  const { navigate, t } = useApp();
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-14">
+      <div className="max-w-3xl space-y-3">
+        <p className="text-xs font-semibold text-[#9A7B3E] tracking-wide">
+          {t.productionPage.kicker}
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#182018]">
+          {t.productionPage.title}
+        </h1>
+        <p className="text-base sm:text-lg text-[#5B6358] leading-relaxed">
+          {t.productionPage.subtitle}
+        </p>
+      </div>
+
+      {/* Mill Specifications Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {t.productionPage.specs.map((spec, idx) => (
+          <div key={idx} className="bg-white border border-[#E6E1D6] rounded-lg p-5 space-y-1">
+            <div className="text-xs text-[#5B6358]">{spec.label}</div>
+            <div className="text-xl font-semibold text-[#283D2B] font-mono tabular-nums">
+              {spec.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Section-by-Section Galleries: Récolte des olives · Fabrication · Emballage */}
+      <div className="space-y-8">
+        {/* Récolte des olives */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5 bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2.5 h-full flex flex-col justify-center">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">
+              {t.productionPage.harvestTitle}
+            </h2>
+            <p className="text-sm text-[#475145] leading-relaxed">{t.productionPage.harvestBody}</p>
+          </div>
+          <div className="lg:col-span-7">
+            <SectionGallery items={HARVEST_GALLERY} />
+          </div>
+        </div>
+
+        {/* Fabrication */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-4 bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2.5 h-full flex flex-col justify-center">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">
+              {t.productionPage.millTitle}
+            </h2>
+            <p className="text-sm text-[#475145] leading-relaxed">{t.productionPage.millBody}</p>
+          </div>
+          <div className="lg:col-span-8">
+            <SectionGallery items={FABRICATION_GALLERY} columns={2} />
+          </div>
+        </div>
+
+        {/* Emballage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5 bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2.5 h-full flex flex-col justify-center">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">
+              {t.productionPage.storageTitle}
+            </h2>
+            <p className="text-sm text-[#475145] leading-relaxed">{t.productionPage.storageBody}</p>
+          </div>
+          <div className="lg:col-span-7">
+            <SectionGallery items={PACKAGING_GALLERY} />
+          </div>
+        </div>
+      </div>
+
+      {/* 4-Step Process & CTA */}
+      <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-lg p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h2 className="font-display text-3xl font-semibold text-[#182018]">
+            {t.home.processTitle}
+          </h2>
+          <button
+            type="button"
+            onClick={() => navigate('/shop')}
+            className="px-5 py-2.5 bg-[#283D2B] hover:bg-[#1E2F21] text-white text-sm font-medium rounded-md transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            {t.productionPage.ctaShop}
+          </button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {t.home.processSteps.map((s) => (
+            <div key={s.step} className="bg-white border border-[#E6E1D6] rounded-md p-5 space-y-2">
+              <div className="font-mono text-sm font-semibold text-[#9A7B3E] tabular-nums">{s.step}</div>
+              <h3 className="text-base font-semibold text-[#182018]">{s.title}</h3>
+              <p className="text-sm text-[#5B6358] leading-relaxed">{s.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

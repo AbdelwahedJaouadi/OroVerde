@@ -10,7 +10,7 @@ import { HomeView } from './components/HomeView.tsx';
 import { OrderTrackingView } from './components/OrderTrackingView.tsx';
 import { ProductDetailView } from './components/ProductDetailView.tsx';
 import { ShopView } from './components/ShopView.tsx';
-import { ContactView, LegalView, StoryView } from './components/StoryContactLegalViews.tsx';
+import { ContactView, LegalView, ProductionView, StoryView } from './components/StoryContactLegalViews.tsx';
 import { TestPaymentGatewayView } from './components/TestPaymentGatewayView.tsx';
 
 const RouterView: React.FC = () => {
@@ -36,6 +36,9 @@ const RouterView: React.FC = () => {
   }
   if (route === '/story') {
     return <StoryView />;
+  }
+  if (route === '/production') {
+    return <ProductionView />;
   }
   if (route === '/contact') {
     return <ContactView />;

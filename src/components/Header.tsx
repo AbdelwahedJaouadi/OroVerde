@@ -23,11 +23,11 @@ export const Header: React.FC = () => {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const navItems = [
+    { label: t.nav.home, path: '/' },
     { label: t.nav.shop, path: '/shop' },
     { label: t.nav.story, path: '/story' },
-    { label: t.nav.track, path: '/track' },
+    { label: t.nav.production, path: '/production' },
     { label: t.nav.contact, path: '/contact' },
-    { label: t.nav.account, path: '/account' },
   ];
 
   return (

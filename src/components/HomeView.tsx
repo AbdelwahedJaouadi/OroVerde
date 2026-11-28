@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Mail, MapPin, Phone } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { HOME_HERO_IMAGE, OLIVE_OIL_GALLERY } from '../data/sectionGalleries.ts';
 import { ProductCard } from './ProductCard.tsx';
 import { ResilientImage } from './ResilientImage.tsx';
+import { SectionGallery } from './SectionGallery.tsx';
 
 export const HomeView: React.FC = () => {
   const { language, bootstrap, navigate, t } = useApp();
@@ -14,6 +16,7 @@ export const HomeView: React.FC = () => {
   const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 3);
   const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 3);
   const zones = bootstrap?.shippingZones || [];
+  const settings = bootstrap?.siteSettings;
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,8 +48,8 @@ export const HomeView: React.FC = () => {
       <section className="relative bg-[#182018] text-[#FAF9F6] overflow-hidden">
         <div className="absolute inset-0">
           <ResilientImage
-            src="/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg"
-            alt="Oro Verde Olive Oil Mill & Groves"
+            src={HOME_HERO_IMAGE.src}
+            alt={HOME_HERO_IMAGE.alt[language]}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/90 via-[#111912]/55 to-[#111912]/25" />
@@ -77,7 +80,7 @@ export const HomeView: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/story')}
+                onClick={() => navigate('/production')}
                 className="px-5 py-3.5 text-sm font-medium text-[#FAF9F6] border border-white/30 hover:border-white/70 rounded-md transition-colors cursor-pointer min-h-[44px]"
               >
                 {t.hero.ctaSecondary}
@@ -132,15 +135,11 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* Craftsmanship & Production Process (Split Editorial Section) */}
+      {/* Huile d’olive Presentation & Craftsmanship (Split Editorial Section) */}
       <section className="bg-[#F4F1EA] border-y border-[#E6E1D6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-5 rounded-lg overflow-hidden border border-[#E6E1D6] bg-white">
-            <ResilientImage
-              src="/src/assets/images/story_mill_harvest_1795829071703.jpg"
-              alt="Oro Verde Olive Harvest & Stone Mill"
-              className="w-full h-72 lg:h-full object-cover"
-            />
+          <div className="lg:col-span-5">
+            <SectionGallery items={OLIVE_OIL_GALLERY} variant="fill" />
           </div>
 
           <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
@@ -161,7 +160,16 @@ export const HomeView: React.FC = () => {
             </div>
 
             <div className="space-y-4 pt-2 border-t border-[#E6E1D6]">
-              <h3 className="text-base font-semibold text-[#182018]">{t.home.processTitle}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base font-semibold text-[#182018]">{t.home.processTitle}</h3>
+                <button
+                  type="button"
+                  onClick={() => navigate('/production')}
+                  className="text-xs sm:text-sm font-medium text-[#283D2B] hover:text-[#182018] underline underline-offset-4 cursor-pointer"
+                >
+                  {t.home.viewProduction}
+                </button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {t.home.processSteps.map((step) => (
                   <div key={step.step} className="flex items-start gap-3">
@@ -284,6 +292,50 @@ export const HomeView: React.FC = () => {
               {newsletterStatus === 'error' && (
                 <p className="mt-2 text-xs text-red-200">{newsletterError}</p>
               )}
+            </div>
+          </div>
+
+          {/* Direct Mill Contact Strip */}
+          <div className="border-t border-[#E6E1D6] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-2">
+              <h2 className="font-display text-3xl font-semibold text-[#182018]">
+                {t.home.contactTitle}
+              </h2>
+              <p className="text-sm text-[#5B6358] leading-relaxed">{t.home.contactSubtitle}</p>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+              <div className="bg-[#FAF9F6] border border-[#E6E1D6] rounded-lg p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#283D2B]">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.contact.mapTitle}</span>
+                </div>
+                <p className="text-xs text-[#475145] leading-relaxed">
+                  {settings?.millAddress[language] || settings?.millAddress.fr}
+                </p>
+              </div>
+              <div className="bg-[#FAF9F6] border border-[#E6E1D6] rounded-lg p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#283D2B]">
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.contact.directTitle}</span>
+                </div>
+                <p className="text-xs text-[#475145] font-mono tabular-nums" dir="ltr">
+                  {settings?.phone}
+                </p>
+                <p className="text-[11px] text-[#788074]">{t.home.millHours}</p>
+              </div>
+              <div className="bg-[#FAF9F6] border border-[#E6E1D6] rounded-lg p-4 space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#283D2B]">
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{settings?.email}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
+                  className="w-full px-3 py-2 bg-[#283D2B] hover:bg-[#1E2F21] text-white text-xs font-medium rounded-md transition-colors cursor-pointer"
+                >
+                  {t.home.contactCta}
+                </button>
+              </div>
             </div>
           </div>
         </div>

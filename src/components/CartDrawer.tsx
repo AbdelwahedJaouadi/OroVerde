@@ -141,7 +141,10 @@ export const CartDrawer: React.FC = () => {
         {resolvedItems.length > 0 && (
           <div className="p-6 bg-white border-t border-[#E6E1D6] space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#475145]">{t.cart.subtotal}</span>
+              <div>
+                <span className="text-sm font-medium text-[#475145]">{t.cart.subtotal}</span>
+                <span className="block text-[11px] text-[#788074]">{t.shop.demoPrice}</span>
+              </div>
               <span className="text-lg font-semibold text-[#182018] font-mono tabular-nums">
                 {formatPrice(subtotalMinor, currency, language)}
               </span>

@@ -50,6 +50,10 @@ export const ShopView: React.FC = () => {
         </div>
       </div>
 
+      <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-md px-4 py-3 text-xs sm:text-sm text-[#475145]">
+        {t.shop.demoCatalogBanner}
+      </div>
+
       {/* Category Filter Tabs */}
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Product Categories">
         <button

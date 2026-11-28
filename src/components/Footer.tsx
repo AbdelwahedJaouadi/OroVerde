@@ -54,6 +54,11 @@ export const Footer: React.FC = () => {
           <h4 className="text-xs font-semibold tracking-wide text-[#D5CEBF]">{t.nav.shop}</h4>
           <ul className="space-y-2 text-sm text-[#BDB7A8]">
             <li>
+              <button type="button" onClick={() => navigate('/')} className="hover:text-white cursor-pointer">
+                {t.nav.home}
+              </button>
+            </li>
+            <li>
               <button type="button" onClick={() => navigate('/shop')} className="hover:text-white cursor-pointer">
                 {t.nav.shop}
               </button>
@@ -61,6 +66,11 @@ export const Footer: React.FC = () => {
             <li>
               <button type="button" onClick={() => navigate('/story')} className="hover:text-white cursor-pointer">
                 {t.nav.story}
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => navigate('/production')} className="hover:text-white cursor-pointer">
+                {t.nav.production}
               </button>
             </li>
             <li>

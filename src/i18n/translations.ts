@@ -21,8 +21,10 @@ export const TRANSLATIONS: Record<
       description: string;
     };
     nav: {
+      home: string;
       shop: string;
       story: string;
+      production: string;
       track: string;
       contact: string;
       account: string;
@@ -63,6 +65,11 @@ export const TRANSLATIONS: Record<
       newsletterPlaceholder: string;
       newsletterBtn: string;
       newsletterSuccess: string;
+      viewProduction: string;
+      contactTitle: string;
+      contactSubtitle: string;
+      contactCta: string;
+      millHours: string;
     };
     shop: {
       title: string;
@@ -75,6 +82,8 @@ export const TRANSLATIONS: Record<
       addToCart: string;
       notShippable: string;
       fromPrice: string;
+      demoPrice: string;
+      demoCatalogBanner: string;
       noProducts: string;
     };
     product: {
@@ -101,6 +110,19 @@ export const TRANSLATIONS: Record<
       p2Body: string;
       p3Title: string;
       p3Body: string;
+    };
+    productionPage: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      specs: { label: string; value: string }[];
+      harvestTitle: string;
+      harvestBody: string;
+      millTitle: string;
+      millBody: string;
+      storageTitle: string;
+      storageBody: string;
+      ctaShop: string;
     };
     contact: {
       title: string;
@@ -159,6 +181,20 @@ export const TRANSLATIONS: Record<
       processing: string;
       testModeNotice: string;
       liveModeNotice: string;
+      visualPreviewBanner: string;
+      paymentMethodTitle: string;
+      cardMethod: string;
+      applePayMethod: string;
+      googlePayMethod: string;
+      cardHolderLabel: string;
+      cardNumberLabel: string;
+      cardExpiryLabel: string;
+      cardCvcLabel: string;
+      previewOrderBtn: string;
+      visualConfirmedTitle: string;
+      visualConfirmedBody: string;
+      demoRefLabel: string;
+      backToHome: string;
     };
     paymentGateway: {
       testBannerTitle: string;
@@ -228,8 +264,10 @@ export const TRANSLATIONS: Record<
         'Découvrez les huiles d’olive vierge extra pressées à froid Oro Verde. Expédition internationale vers la Tunisie, le Canada et l’Europe.',
     },
     nav: {
+      home: 'Accueil',
       shop: 'Boutique',
-      story: 'Notre Histoire',
+      story: 'À propos',
+      production: 'Notre Production',
       track: 'Suivi',
       contact: 'Contact',
       account: 'Compte',
@@ -325,6 +363,11 @@ export const TRANSLATIONS: Record<
       newsletterPlaceholder: 'votre@email.com',
       newsletterBtn: 'S’inscrire',
       newsletterSuccess: 'Merci, votre adresse est enregistrée pour la prochaine récolte.',
+      viewProduction: 'Découvrir notre production',
+      contactTitle: 'Contacter l’huilerie',
+      contactSubtitle: 'Commandes directes, exportation vers le Canada et l’Europe, et visites sur rendez-vous.',
+      contactCta: 'Accéder à la page Contact',
+      millHours: 'Lun – Sam · 08:30 – 17:30 CET',
     },
     shop: {
       title: 'Boutique Oro Verde',
@@ -337,6 +380,8 @@ export const TRANSLATIONS: Record<
       addToCart: 'Ajouter au panier',
       notShippable: 'Non expédiable vers cette destination',
       fromPrice: 'À partir de',
+      demoPrice: 'Prix démo',
+      demoCatalogBanner: 'Aperçu visuel Phase 1 : les prix affichés sont des tarifs de démonstration à titre indicatif.',
       noProducts: 'Aucun produit disponible dans cette catégorie pour le moment.',
     },
     product: {
@@ -366,6 +411,27 @@ export const TRANSLATIONS: Record<
       p3Title: 'Transparence sans promesses exagérées',
       p3Body:
         'Nous ne revendiquons aucune certification ou analyse non vérifiée : chaque cuvée indique fidèlement son année de récolte, son mode d’extraction et son statut exact de production.',
+    },
+    productionPage: {
+      kicker: 'Méthode du Moulin · Extraction Continue à Froid',
+      title: 'Notre Production & Qualité',
+      subtitle: 'Chaque étape entre l’oliveraie et la cuve est maîtrisée au sein de notre moulin pour préserver les polyphénols et le fruité vert.',
+      specs: [
+        { label: 'Fenêtre de récolte', value: 'Oct – Jan' },
+        { label: 'Délai cueillette-pressage', value: '< 6 heures' },
+        { label: 'Température d’extraction', value: '< 24°C' },
+        { label: 'Conservation', value: 'Inox sous azote' },
+      ],
+      harvestTitle: '1. Cueillette précoce et transport aéré',
+      harvestBody:
+        'Les olives Chetoui et Chemlali sont cueillies à la main et transportées en caisses ajourées afin d’éviter tout écrasement ou échauffement avant l’arrivée au moulin.',
+      millTitle: '2. Lavage à l’eau claire et extraction deux phases',
+      millBody:
+        'Après effeuillage et rinçage, les olives passent en broyage mécanique puis en malaxage court sous 24°C. Notre décanteur centrifuge à deux phases sépare l’huile sans ajout d’eau chaude ni solvants.',
+      storageTitle: '3. Repos en cuve inox et mise en bouteille à la demande',
+      storageBody:
+        'L’huile décante naturellement en cuves en acier inoxydable inertées à l’azote, à l’abri de l’oxygène et de la lumière, avant d’être embouteillée en verre teinté ou céramique.',
+      ctaShop: 'Découvrir nos cuvées',
     },
     contact: {
       title: 'Contacter l’Huilerie',
@@ -425,6 +491,22 @@ export const TRANSLATIONS: Record<
       testModeNotice:
         'MODE TEST ACTIF : Aucun prélèvement bancaire réel ne sera effectué tant que les clés Stripe et l’éligibilité du pays vendeur ne sont pas activées.',
       liveModeNotice: 'Passerelle de paiement en ligne sécurisée (Visa, Mastercard, Amex, Apple Pay, Google Pay).',
+      visualPreviewBanner:
+        'APERÇU VISUEL (PHASE 1) : Maquette de paiement complète pour validation design. Aucune transaction bancaire réelle n’est exécutée.',
+      paymentMethodTitle: 'Mode de paiement (aperçu visuel)',
+      cardMethod: 'Carte bancaire (Visa · Mastercard · Amex)',
+      applePayMethod: 'Apple Pay',
+      googlePayMethod: 'Google Pay',
+      cardHolderLabel: 'Titulaire de la carte',
+      cardNumberLabel: 'Numéro de carte (visuel)',
+      cardExpiryLabel: 'Expiration',
+      cardCvcLabel: 'CVC',
+      previewOrderBtn: 'Confirmer l’aperçu de commande',
+      visualConfirmedTitle: 'Aperçu visuel — Commande enregistrée (Démo)',
+      visualConfirmedBody:
+        'Ceci est l’écran de confirmation visuel pour la revue Phase 1. Aucun prélèvement bancaire ni paiement en ligne n’a été traité.',
+      demoRefLabel: 'Référence démo',
+      backToHome: 'Retour à l’accueil',
     },
     paymentGateway: {
       testBannerTitle: 'PASSERELLE DE PAIEMENT — MODE TEST',
@@ -505,8 +587,10 @@ export const TRANSLATIONS: Record<
         'اكتشف زيوت الزيتون البكر الممتاز المعصورة على البارد من معصرة أوروفردي. شحن دولي إلى تونس وكندا وأوروبا.',
     },
     nav: {
+      home: 'الرئيسية',
       shop: 'المتجر',
-      story: 'قصتنا',
+      story: 'من نحن',
+      production: 'إنتاجنا',
       track: 'تتبع الطلب',
       contact: 'اتصل بنا',
       account: 'حسابي',
@@ -602,6 +686,11 @@ export const TRANSLATIONS: Record<
       newsletterPlaceholder: 'name@email.com',
       newsletterBtn: 'اشتراك',
       newsletterSuccess: 'شكراً لك، تم تسجيل بريدك الإلكتروني بنجاح.',
+      viewProduction: 'اكتشف مراحل الإنتاج',
+      contactTitle: 'التواصل مع المعصرة',
+      contactSubtitle: 'للطلبات المباشرة، التصدير إلى كندا وأوروبا، وزيارات المعصرة بموعد مسبق.',
+      contactCta: 'فتح صفحة التواصل',
+      millHours: 'الإثنين – السبت · 08:30 – 17:30 CET',
     },
     shop: {
       title: 'متجر أوروفردي',
@@ -614,6 +703,8 @@ export const TRANSLATIONS: Record<
       addToCart: 'أضف إلى السلة',
       notShippable: 'الشحن غير متاح لهذه الوجهة',
       fromPrice: 'ابتداءً من',
+      demoPrice: 'سعر تجريبي',
+      demoCatalogBanner: 'معاينة بصرية (المرحلة 1): الأسعار المعروضة هي أسعار تجريبية لأغراض العرض والتصميم.',
       noProducts: 'لا توجد منتجات متاحة في هذه الفئة حالياً.',
     },
     product: {
@@ -632,7 +723,7 @@ export const TRANSLATIONS: Record<
       organicNotice: 'بيان المنشأ والاعتماد',
     },
     story: {
-      title: 'قصتنا والحرفية',
+      title: 'من نحن والحرفية',
       subtitle: 'معصرة متجذرة في التراث المتوسطي وتلتزم بأعلى معايير التصدير.',
       p1Title: 'إرث الضيعة',
       p1Body:
@@ -643,6 +734,27 @@ export const TRANSLATIONS: Record<
       p3Title: 'شفافية تامة بدون ادعاءات مبالغ فيها',
       p3Body:
         'لا نعرض شهادات عضوية أو نتائج مخبرية غير موثقة؛ كل منتج يوضح بدقة سنة القطف وطريقة الاستخلاص وحالة التوفر الفعلية.',
+    },
+    productionPage: {
+      kicker: 'منهجية المعصرة · استخلاص مستمر على البارد',
+      title: 'إنتاجنا ومعايير الجودة',
+      subtitle: 'يتم التحكم في كل مرحلة بين البستان والخزان داخل معصرتنا للحفاظ على الطزاجة والنكهات النباتية.',
+      specs: [
+        { label: 'فترة القطف', value: 'أكتوبر – يناير' },
+        { label: 'المدة حتى العصر', value: '< 6 ساعات' },
+        { label: 'حرارة العصر', value: '< 24°م' },
+        { label: 'التخزين', value: 'فولاذ مقاوم للصدأ' },
+      ],
+      harvestTitle: '1. القطف المبكر والنقل المهوى',
+      harvestBody:
+        'تُقطف ثمار الشتوي والشملالي يدوياً وتُوضع في صناديق مثقبة مهواة لتفادي أي تكدس أو ارتفاع في الحرارة قبل وصولها للمعصرة.',
+      millTitle: '2. الغسل بالماء العذب والاستخلاص ثنائي الطور',
+      millBody:
+        'بعد إزالة الأوراق والغسل، تُطحن الثمار وتُعجن لفترة قصيرة تحت 24°م، ثم يُفصل الزيت عبر جهاز طرد مركزي ثنائي الطور دون ماء ساخن أو مذيبات.',
+      storageTitle: '3. الحفظ في خزانات فولاذية والتعبئة عند الطلب',
+      storageBody:
+        'يستقر الزيت طبيعياً في خزانات من الفولاذ المقاوم للصدأ محمية بالنيتروجين بعيداً عن الضوء والأكسجين، ثم يُعبأ في زجاج داكن أو خزف.',
+      ctaShop: 'تصفح منتجاتنا',
     },
     contact: {
       title: 'التواصل مع المعصرة',
@@ -702,6 +814,22 @@ export const TRANSLATIONS: Record<
       testModeNotice:
         'وضع الاختبار (TEST MODE): لن يتم خصم أي مبالغ حقيقية قبل تفعيل مفاتيح Stripe والتحقق من أهلية الحساب التجاري.',
       liveModeNotice: 'بوابة دفع إلكترونية آمنة (Visa، Mastercard، Amex، Apple Pay، Google Pay).',
+      visualPreviewBanner:
+        'معاينة بصرية (المرحلة 1): تصميم واجهة الدفع للمراجعة البصرية فقط دون تنفيذ أي عملية دفع أو خصم مالي فعلي.',
+      paymentMethodTitle: 'وسيلة الدفع (معاينة بصرية)',
+      cardMethod: 'بطاقة بنكية (Visa · Mastercard · Amex)',
+      applePayMethod: 'Apple Pay',
+      googlePayMethod: 'Google Pay',
+      cardHolderLabel: 'اسم حامل البطاقة',
+      cardNumberLabel: 'رقم البطاقة (بصري)',
+      cardExpiryLabel: 'تاريخ الانتهاء',
+      cardCvcLabel: 'رمز الأمان CVC',
+      previewOrderBtn: 'معاينة تأكيد الطلب',
+      visualConfirmedTitle: 'معاينة بصرية — تم تأكيد الطلب (تجريبي)',
+      visualConfirmedBody:
+        'هذه شاشة تأكيد بصرية لمراجعة التصميم في المرحلة الأولى. لم تتم معالجة أي دفع حقيقي.',
+      demoRefLabel: 'المرجع التجريبي',
+      backToHome: 'العودة إلى الرئيسية',
     },
     paymentGateway: {
       testBannerTitle: 'بوابة الدفع الإلكتروني — وضع الاختبار',
@@ -782,8 +910,10 @@ export const TRANSLATIONS: Record<
         'Discover cold-extracted Extra Virgin olive oils crafted at the Oro Verde mill. International delivery to Canada, Tunisia, and Europe.',
     },
     nav: {
+      home: 'Home',
       shop: 'Shop',
-      story: 'Our Story',
+      story: 'About Us',
+      production: 'Our Production',
       track: 'Track Order',
       contact: 'Contact',
       account: 'Account',
@@ -879,6 +1009,11 @@ export const TRANSLATIONS: Record<
       newsletterPlaceholder: 'you@example.com',
       newsletterBtn: 'Subscribe',
       newsletterSuccess: 'Thank you—your email is registered for the next harvest dispatch.',
+      viewProduction: 'Explore Our Production',
+      contactTitle: 'Contact the Mill',
+      contactSubtitle: 'Direct orders, exports to Canada & Europe, and mill visits by appointment.',
+      contactCta: 'Open Contact Page',
+      millHours: 'Mon – Sat · 08:30 – 17:30 CET',
     },
     shop: {
       title: 'Oro Verde Shop',
@@ -891,6 +1026,8 @@ export const TRANSLATIONS: Record<
       addToCart: 'Add to Cart',
       notShippable: 'Not shippable to this destination',
       fromPrice: 'From',
+      demoPrice: 'Demo price',
+      demoCatalogBanner: 'Phase 1 Visual Preview: displayed prices are demonstration prices for design review.',
       noProducts: 'No products are currently available in this category.',
     },
     product: {
@@ -909,7 +1046,7 @@ export const TRANSLATIONS: Record<
       organicNotice: 'Certification & Provenance Note',
     },
     story: {
-      title: 'Our Story & Craftsmanship',
+      title: 'About Us & Craftsmanship',
       subtitle: 'A Mediterranean olive mill dedicated to harvest precision and honest provenance.',
       p1Title: 'Estate Heritage',
       p1Body:
@@ -920,6 +1057,27 @@ export const TRANSLATIONS: Record<
       p3Title: 'Verified Provenance Only',
       p3Body:
         'We never publish unverified lab certificates or invented organic claims. Every release states its genuine harvest season, cultivar, and pressing method.',
+    },
+    productionPage: {
+      kicker: 'Mill Craft · Continuous Cold Extraction',
+      title: 'Our Production & Quality',
+      subtitle: 'Every stage from grove to sealed bottle is overseen inside our mill to preserve freshness and green fruit character.',
+      specs: [
+        { label: 'Harvest Window', value: 'Oct – Jan' },
+        { label: 'Pressing Delay', value: '< 6 hours' },
+        { label: 'Extraction Temp', value: '< 24°C' },
+        { label: 'Storage', value: 'Nitrogen Stainless' },
+      ],
+      harvestTitle: '1. Early Hand Harvest & Ventilated Crates',
+      harvestBody:
+        'Chetoui and Chemlali olives are hand-combed and placed into slatted ventilated crates to prevent bruising or fermentation before reaching the mill.',
+      millTitle: '2. Fresh Water Rinse & Two-Phase Decanter',
+      millBody:
+        'Following leaf removal and ambient rinsing, olives undergo mechanical crushing and brief malaxation under 24°C. Our two-phase decanter extracts oil without added hot water or solvents.',
+      storageTitle: '3. Stainless Steel Resting & Small-Batch Bottling',
+      storageBody:
+        'Oil rests naturally in nitrogen-blanketed stainless tanks shielded from oxygen and UV light before small-batch bottling in dark glass or opaque ceramic.',
+      ctaShop: 'Browse Our Olive Oils',
     },
     contact: {
       title: 'Contact the Mill',
@@ -979,6 +1137,22 @@ export const TRANSLATIONS: Record<
       testModeNotice:
         'TEST MODE ACTIVE: No real card charge occurs until live Stripe credentials and seller country eligibility are configured.',
       liveModeNotice: 'Secure hosted payment gateway (Visa, Mastercard, Amex, Apple Pay, Google Pay).',
+      visualPreviewBanner:
+        'VISUAL PREVIEW (PHASE 1): Complete checkout layout for design review. No real payment or card transaction is processed.',
+      paymentMethodTitle: 'Payment Method (Visual Preview)',
+      cardMethod: 'Credit / Debit Card (Visa · Mastercard · Amex)',
+      applePayMethod: 'Apple Pay',
+      googlePayMethod: 'Google Pay',
+      cardHolderLabel: 'Cardholder Name',
+      cardNumberLabel: 'Card Number (Visual)',
+      cardExpiryLabel: 'Expiry Date',
+      cardCvcLabel: 'CVC',
+      previewOrderBtn: 'Preview Order Confirmation',
+      visualConfirmedTitle: 'Visual Preview — Order Confirmed (Demo)',
+      visualConfirmedBody:
+        'This is a Phase 1 visual confirmation screen for design review. No real payment has been processed.',
+      demoRefLabel: 'Demo Reference',
+      backToHome: 'Back to Home',
     },
     paymentGateway: {
       testBannerTitle: 'PAYMENT GATEWAY — TEST MODE',

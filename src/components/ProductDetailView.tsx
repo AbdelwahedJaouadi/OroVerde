@@ -150,8 +150,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ slug }) =>
             <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">
               {translation.name}
             </h1>
-            <div className="text-2xl font-semibold text-[#182018] font-mono tabular-nums pt-1">
-              {formatPrice(unitPriceMinor, currency, language)}
+            <div className="flex items-baseline gap-3 pt-1">
+              <span className="text-2xl font-semibold text-[#182018] font-mono tabular-nums">
+                {formatPrice(unitPriceMinor, currency, language)}
+              </span>
+              <span className="text-xs text-[#788074]">{t.shop.demoPrice}</span>
             </div>
           </div>
 

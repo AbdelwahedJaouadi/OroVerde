@@ -71,9 +71,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="pt-3 border-t border-[#EFECE4] flex items-center justify-between gap-3">
           <div>
-            {activeVariants.length > 1 && (
-              <span className="block text-[11px] text-[#788074]">{t.shop.fromPrice}</span>
-            )}
+            <span className="block text-[11px] text-[#788074]">
+              {activeVariants.length > 1 ? `${t.shop.fromPrice} · ${t.shop.demoPrice}` : t.shop.demoPrice}
+            </span>
             <span className="text-base font-semibold text-[#182018] font-mono tabular-nums">
               {formatPrice(displayPriceMinor, currency, language)}
             </span>

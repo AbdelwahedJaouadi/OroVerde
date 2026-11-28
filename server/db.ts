@@ -144,7 +144,6 @@ function createInitialData(): DatabaseSchema {
       allowedCountries: ['TN', 'CA', 'FR', 'US', 'GB', 'DE', 'IT', 'ES', 'BE', 'CH'],
       images: [
         '/src/assets/images/product_extra_virgin_1795829072143.jpg',
-        '/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg',
       ],
       translations: {
         fr: {
@@ -226,7 +225,6 @@ function createInitialData(): DatabaseSchema {
       allowedCountries: ['TN', 'CA', 'FR', 'US', 'GB', 'DE', 'IT', 'ES', 'BE', 'CH'],
       images: [
         '/src/assets/images/product_early_harvest_1795829071938.jpg',
-        '/src/assets/images/story_mill_harvest_1795829071703.jpg',
       ],
       translations: {
         fr: {
@@ -296,7 +294,6 @@ function createInitialData(): DatabaseSchema {
       allowedCountries: ['TN', 'CA', 'FR', 'US', 'GB', 'DE', 'BE', 'CH'],
       images: [
         '/src/assets/images/product_gift_coffret_1795829072940.jpg',
-        '/src/assets/images/product_extra_virgin_1795829072143.jpg',
       ],
       translations: {
         fr: {
@@ -446,8 +443,7 @@ function createInitialData(): DatabaseSchema {
       isActive: true,
       allowedCountries: ['TN', 'CA', 'FR', 'US', 'GB'],
       images: [
-        '/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg',
-        '/src/assets/images/story_mill_harvest_1795829071703.jpg',
+        '/src/assets/images/product_special_centennial_1795874816906.jpg',
       ],
       translations: {
         fr: {
@@ -774,6 +770,14 @@ function createInitialData(): DatabaseSchema {
 
 let cachedDb: DatabaseSchema | null = null;
 
+const SEEDED_PRODUCT_IMAGES: Record<string, string[]> = {
+  'prod-cuvee-domaine': ['/src/assets/images/product_extra_virgin_1795829072143.jpg'],
+  'prod-recolte-precoce': ['/src/assets/images/product_early_harvest_1795829071938.jpg'],
+  'prod-coffret-degustation': ['/src/assets/images/product_gift_coffret_1795829072940.jpg'],
+  'prod-reserve-tradition': ['/src/assets/images/product_virgin_reserve_1795829072766.jpg'],
+  'prod-edition-meule': ['/src/assets/images/product_special_centennial_1795874816906.jpg'],
+};
+
 export function getDb(): DatabaseSchema {
   if (cachedDb) return cachedDb;
   if (!fs.existsSync(DATA_DIR)) {
@@ -782,7 +786,19 @@ export function getDb(): DatabaseSchema {
   if (fs.existsSync(DB_FILE)) {
     try {
       const raw = fs.readFileSync(DB_FILE, 'utf8');
-      cachedDb = JSON.parse(raw) as DatabaseSchema;
+      const parsed = JSON.parse(raw) as DatabaseSchema;
+      let imagesNormalized = false;
+      for (const product of parsed.products || []) {
+        const expected = SEEDED_PRODUCT_IMAGES[product.id];
+        if (expected && JSON.stringify(product.images) !== JSON.stringify(expected)) {
+          product.images = [...expected];
+          imagesNormalized = true;
+        }
+      }
+      cachedDb = parsed;
+      if (imagesNormalized) {
+        saveDb(cachedDb);
+      }
       return cachedDb;
     } catch (err) {
       console.error('Failed to read database file, re-initializing:', err);

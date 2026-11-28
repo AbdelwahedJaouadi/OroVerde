@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Lock, ShieldCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, CreditCard, ShieldCheck, Smartphone } from 'lucide-react';
 import type { Currency, OrderItem, ShippingMethod, ShippingZone } from '../../shared/types.ts';
 import { useApp } from '../context/AppContext.tsx';
 import { COUNTRIES } from '../i18n/translations.ts';
@@ -32,10 +32,9 @@ export const CheckoutView: React.FC = () => {
     destinationCountry,
     setDestinationCountry,
     cart,
-    bootstrap,
+    clearCart,
     authToken,
     authUser,
-    setAuthSession,
     navigate,
     t,
   } = useApp();
@@ -52,14 +51,25 @@ export const CheckoutView: React.FC = () => {
   const [createAccount, setCreateAccount] = useState(false);
   const [accountPassword, setAccountPassword] = useState('');
 
+  const [paymentMethod, setPaymentMethod] = useState<'card' | 'apple_pay' | 'google_pay'>('card');
+  const [cardHolder, setCardHolder] = useState('');
+  const [cardNumberPreview, setCardNumberPreview] = useState('');
+  const [cardExpiryPreview, setCardExpiryPreview] = useState('');
+  const [cardCvcPreview, setCardCvcPreview] = useState('');
+
   const [shippingMethodId, setShippingMethodId] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState('');
   const [quote, setQuote] = useState<QuoteResponse | null>(null);
   const [quoteLoading, setQuoteLoading] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [idempotencyKey] = useState(() => `ck-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  const [previewConfirmed, setPreviewConfirmed] = useState<{
+    reference: string;
+    methodLabel: string;
+    totalMinor: number;
+    currency: Currency;
+    items: OrderItem[];
+  } | null>(null);
 
   // Pre-fill signed-in user profile & default saved address
   useEffect(() => {
@@ -124,6 +134,78 @@ export const CheckoutView: React.FC = () => {
     };
   }, [cart, countryCode, currency, language, shippingMethodId, appliedCoupon]);
 
+  if (previewConfirmed) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+        <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 sm:p-10 space-y-6">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-7 h-7 text-[#283D2B] shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <h1 className="font-display text-3xl font-semibold text-[#182018]">
+                {t.checkout.visualConfirmedTitle}
+              </h1>
+              <p className="text-sm text-[#5B6358] leading-relaxed">
+                {t.checkout.visualConfirmedBody}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-md p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div>
+              <span className="text-[#5B6358] block">{t.checkout.demoRefLabel}</span>
+              <span className="font-mono font-semibold text-[#182018] tabular-nums">
+                {previewConfirmed.reference}
+              </span>
+            </div>
+            <div>
+              <span className="text-[#5B6358] block">{t.checkout.paymentMethodTitle}</span>
+              <span className="font-semibold text-[#182018]">{previewConfirmed.methodLabel}</span>
+            </div>
+            <div>
+              <span className="text-[#5B6358] block">{t.checkout.total}</span>
+              <span className="font-mono font-semibold text-[#182018] tabular-nums">
+                {formatPrice(previewConfirmed.totalMinor, previewConfirmed.currency, language)}
+              </span>
+            </div>
+          </div>
+
+          <div className="divide-y divide-[#EFECE4] text-sm">
+            {previewConfirmed.items.map((item) => (
+              <div key={item.id} className="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <div className="font-medium text-[#182018]">{item.productName}</div>
+                  <div className="text-xs text-[#5B6358]">
+                    {item.variantLabel} × {item.quantity}
+                  </div>
+                </div>
+                <div className="font-mono tabular-nums text-[#182018]">
+                  {formatPrice(item.lineTotalMinor, previewConfirmed.currency, language)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="px-5 py-2.5 bg-[#283D2B] hover:bg-[#1E2F21] text-white text-sm font-medium rounded-md cursor-pointer"
+            >
+              {t.checkout.backToHome}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/shop')}
+              className="px-5 py-2.5 border border-[#D5CEBF] hover:border-[#283D2B] text-[#182018] text-sm font-medium rounded-md cursor-pointer"
+            >
+              {t.cart.browseShop}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (cart.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
@@ -139,7 +221,7 @@ export const CheckoutView: React.FC = () => {
     );
   }
 
-  const handlePlaceOrder = async (e: React.FormEvent) => {
+  const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
 
@@ -148,57 +230,22 @@ export const CheckoutView: React.FC = () => {
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (authToken) headers.Authorization = `Bearer ${authToken}`;
+    const methodLabel =
+      paymentMethod === 'card'
+        ? t.checkout.cardMethod
+        : paymentMethod === 'apple_pay'
+        ? t.checkout.applePayMethod
+        : t.checkout.googlePayMethod;
 
-      const res = await fetch('/api/checkout/session', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          idempotencyKey,
-          items: cart,
-          customerName,
-          customerEmail,
-          customerPhone,
-          countryCode,
-          city,
-          postalCode,
-          addressLine,
-          billingAddress: billingDifferent ? billingAddress : addressLine,
-          currency,
-          language,
-          shippingMethodId,
-          couponCode: appliedCoupon,
-          createAccount: !authUser && createAccount,
-          accountPassword: !authUser && createAccount ? accountPassword : undefined,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setSubmitError(data.error || 'Checkout error');
-        setSubmitting(false);
-        return;
-      }
-
-      if (data.authToken) {
-        setAuthSession(data.authToken, { id: 'new', email: customerEmail, role: 'customer' });
-      }
-
-      if (data.provider === 'stripe' && data.checkoutUrl?.startsWith('http')) {
-        window.location.assign(data.checkoutUrl);
-      } else {
-        navigate(`/payment-gateway/${data.sessionId}`);
-      }
-    } catch {
-      setSubmitError('Network error while creating payment session.');
-      setSubmitting(false);
-    }
+    setPreviewConfirmed({
+      reference: `OV-DEMO-${new Date().getFullYear()}-${String(Math.floor(100 + Math.random() * 900))}`,
+      methodLabel,
+      totalMinor: quote?.totalMinor || 0,
+      currency: quote?.currency || currency,
+      items: quote?.items || [],
+    });
+    clearCart();
   };
-
-  const capabilities = bootstrap?.paymentCapabilities;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
@@ -206,9 +253,7 @@ export const CheckoutView: React.FC = () => {
         <h1 className="font-display text-4xl font-semibold text-[#182018]">{t.checkout.title}</h1>
         <div className="text-xs sm:text-sm text-[#475145] bg-[#F4F1EA] border border-[#E6E1D6] rounded-md px-4 py-3 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-[#283D2B] shrink-0 mt-0.5" />
-          <span>
-            {capabilities?.mode === 'LIVE' ? t.checkout.liveModeNotice : t.checkout.testModeNotice}
-          </span>
+          <span>{t.checkout.visualPreviewBanner}</span>
         </div>
       </div>
 
@@ -388,6 +433,112 @@ export const CheckoutView: React.FC = () => {
               </div>
             )}
           </div>
+
+          {/* Visual Payment Method Section (Phase 1 Mockup Only) */}
+          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">
+              {t.checkout.paymentMethodTitle}
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('card')}
+                className={`flex items-center gap-2.5 p-3.5 border rounded-md text-start text-xs font-medium cursor-pointer transition-colors ${
+                  paymentMethod === 'card'
+                    ? 'border-[#283D2B] bg-[#FAF9F6] text-[#182018]'
+                    : 'border-[#E6E1D6] text-[#5B6358] hover:border-[#283D2B]'
+                }`}
+              >
+                <CreditCard className="w-4 h-4 shrink-0 text-[#283D2B]" />
+                <span>{t.checkout.cardMethod}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('apple_pay')}
+                className={`flex items-center gap-2.5 p-3.5 border rounded-md text-start text-xs font-medium cursor-pointer transition-colors ${
+                  paymentMethod === 'apple_pay'
+                    ? 'border-[#283D2B] bg-[#FAF9F6] text-[#182018]'
+                    : 'border-[#E6E1D6] text-[#5B6358] hover:border-[#283D2B]'
+                }`}
+              >
+                <Smartphone className="w-4 h-4 shrink-0 text-[#283D2B]" />
+                <span>{t.checkout.applePayMethod}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('google_pay')}
+                className={`flex items-center gap-2.5 p-3.5 border rounded-md text-start text-xs font-medium cursor-pointer transition-colors ${
+                  paymentMethod === 'google_pay'
+                    ? 'border-[#283D2B] bg-[#FAF9F6] text-[#182018]'
+                    : 'border-[#E6E1D6] text-[#5B6358] hover:border-[#283D2B]'
+                }`}
+              >
+                <Smartphone className="w-4 h-4 shrink-0 text-[#283D2B]" />
+                <span>{t.checkout.googlePayMethod}</span>
+              </button>
+            </div>
+
+            {paymentMethod === 'card' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#EFECE4]">
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-medium text-[#475145]">
+                    {t.checkout.cardHolderLabel}
+                  </label>
+                  <input
+                    type="text"
+                    value={cardHolder}
+                    onChange={(e) => setCardHolder(e.target.value)}
+                    placeholder={customerName || 'Amira Ben Salem'}
+                    className="w-full px-3.5 py-2.5 border border-[#D5CEBF] rounded-md text-sm bg-[#FAF9F6]"
+                  />
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-medium text-[#475145]">
+                    {t.checkout.cardNumberLabel}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={cardNumberPreview}
+                    onChange={(e) => setCardNumberPreview(e.target.value)}
+                    placeholder="•••• •••• •••• 4242"
+                    dir="ltr"
+                    className="w-full px-3.5 py-2.5 border border-[#D5CEBF] rounded-md text-sm font-mono tabular-nums bg-[#FAF9F6]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-[#475145]">
+                    {t.checkout.cardExpiryLabel}
+                  </label>
+                  <input
+                    type="text"
+                    value={cardExpiryPreview}
+                    onChange={(e) => setCardExpiryPreview(e.target.value)}
+                    placeholder="MM / YY"
+                    dir="ltr"
+                    className="w-full px-3.5 py-2.5 border border-[#D5CEBF] rounded-md text-sm font-mono tabular-nums bg-[#FAF9F6]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-[#475145]">
+                    {t.checkout.cardCvcLabel}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={cardCvcPreview}
+                    onChange={(e) => setCardCvcPreview(e.target.value)}
+                    placeholder="•••"
+                    dir="ltr"
+                    className="w-full px-3.5 py-2.5 border border-[#D5CEBF] rounded-md text-sm font-mono tabular-nums bg-[#FAF9F6]"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Verified Summary */}
@@ -510,18 +661,16 @@ export const CheckoutView: React.FC = () => {
 
           <button
             type="submit"
-            disabled={submitting || quoteLoading || !quote?.valid}
+            disabled={quoteLoading || !quote?.valid}
             className="w-full py-3.5 bg-[#283D2B] hover:bg-[#1E2F21] text-white text-sm font-semibold rounded-md transition-colors disabled:opacity-40 flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
           >
-            <Lock className="w-4 h-4" />
-            <span>{submitting ? t.checkout.processing : t.checkout.payBtn}</span>
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{t.checkout.previewOrderBtn}</span>
           </button>
 
-          {capabilities && (
-            <div className="text-[11px] text-[#788074] text-center">
-              {capabilities.supportedMethods.join(' · ')}
-            </div>
-          )}
+          <div className="text-[11px] text-[#788074] text-center">
+            {t.shop.demoPrice} · Visa · Mastercard · Amex · Apple Pay · Google Pay
+          </div>
         </div>
       </form>
     </div>
