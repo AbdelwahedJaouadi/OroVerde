@@ -497,7 +497,7 @@ async function startServer() {
   });
 
   // Contact & Newsletter
-  app.post('/api/contact', createRateLimiter('contact', 10, 60_000), (req, res) => {
+  app.post('/api/contact', createRateLimiter('contact', 10, 60_000), async (req, res) => {
     const body = req.body as {
       name?: string;
       email?: string;
@@ -508,25 +508,74 @@ async function startServer() {
     };
     const name = safeText(body.name, 100);
     const email = safeText(body.email, 180).toLowerCase();
+    const phone = safeText(body.phone, 40);
+    const subject = safeText(body.subject, 160) || 'General Inquiry';
     const message = safeText(body.message, 2000);
     if (!name || !isValidEmail(email) || !message) {
       res.status(400).json({ error: 'Name, valid email, and message are required.' });
       return;
     }
+
     const db = getDb();
-    db.contactMessages.unshift({
+    const contactMessage = {
       id: `msg-${Date.now()}`,
       name,
       email,
-      phone: safeText(body.phone, 40),
-      subject: safeText(body.subject, 160) || 'General Inquiry',
+      phone,
+      subject,
       message,
       language: ['fr', 'ar', 'en'].includes(body.language || '') ? (body.language as Language) : 'fr',
       status: 'new',
       createdAt: new Date().toISOString(),
-    });
+    };
+    db.contactMessages.unshift(contactMessage);
     saveDb(db);
-    res.json({ ok: true });
+
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.CONTACT_EMAIL_FROM?.trim();
+    const to = process.env.CONTACT_EMAIL_TO?.trim() || db.siteSettings.email?.trim();
+    if (!apiKey || !from || !to) {
+      console.error('Contact email is saved but delivery is not configured. Set RESEND_API_KEY, CONTACT_EMAIL_FROM, and CONTACT_EMAIL_TO.');
+      res.status(503).json({ error: 'Your message was saved, but email delivery is not configured yet. Please contact us by phone or WhatsApp.' });
+      return;
+    }
+
+    try {
+      const emailResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to: [to],
+          reply_to: email,
+          subject: `Oro Verde — Contact: ${subject}`,
+          text: [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Phone: ${phone || 'Not provided'}`,
+            `Subject: ${subject}`,
+            '',
+            message,
+          ].join('\\n'),
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!emailResponse.ok) {
+        const providerError = await emailResponse.text();
+        console.error('Resend contact email failed:', emailResponse.status, providerError.slice(0, 1000));
+        res.status(502).json({ error: 'Your message was saved, but the email could not be delivered. Please try again later or contact us by phone or WhatsApp.' });
+        return;
+      }
+      const delivery = (await emailResponse.json()) as { id?: string };
+      console.info('Contact email accepted by Resend:', delivery.id || 'ID unavailable');
+      res.json({ ok: true, emailAccepted: true });
+    } catch (err) {
+      console.error('Resend contact email request failed:', err);
+      res.status(502).json({ error: 'Your message was saved, but the email service could not be reached. Please try again later or contact us by phone or WhatsApp.' });
+    }
   });
 
   app.post('/api/newsletter', createRateLimiter('newsletter', 15, 60_000), (req, res) => {
