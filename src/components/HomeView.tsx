@@ -50,7 +50,7 @@ export const HomeView: React.FC = () => {
           <ResilientImage
             src={HOME_HERO_IMAGE.src}
             alt={HOME_HERO_IMAGE.alt[language]}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-contain object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/90 via-[#111912]/55 to-[#111912]/25" />
         </div>
