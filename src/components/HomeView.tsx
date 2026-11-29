@@ -56,6 +56,12 @@ export const HomeView: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/55 via-transparent to-[#111912]/15" />
         </div>
 
+        <img
+          src="/images/logo2.PNG"
+          alt="Oro Verde"
+          className="pointer-events-none absolute right-5 top-1/2 z-[5] hidden h-auto max-h-[72vh] w-[clamp(220px,34vw,520px)] -translate-y-1/2 object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:block"
+        />
+
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-5 py-24 sm:px-10 lg:px-16">
           <div className="max-w-2xl space-y-6">
             <p className="text-xs font-medium tracking-wide text-[#E3C987] sm:text-sm">
