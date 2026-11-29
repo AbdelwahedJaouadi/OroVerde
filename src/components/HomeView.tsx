@@ -67,8 +67,8 @@ export const HomeView: React.FC = () => {
             >
               {t.hero.headline}
             </h1>
-            <p className="font-display text-2xl font-semibold leading-tight tracking-wide text-[#E3C987] sm:text-3xl">
-              Authentic<br />Treasures from<br />Tunisia
+            <p className="font-display text-2xl font-semibold leading-tight tracking-wide text-[#E3C987] sm:text-3xl" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+              {language === 'ar' ? <>كنوز أصيلة<br />من تونس</> : language === 'fr' ? <>Trésors authentiques<br />de Tunisie</> : <>Authentic<br />Treasures from<br />Tunisia</>}
             </p>
             <p className="max-w-xl text-base leading-relaxed text-[#EAE5DA] sm:text-lg">
               {t.hero.subheadline}
