@@ -56,11 +56,16 @@ export const HomeView: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#111912]/55 via-transparent to-[#111912]/15" />
         </div>
 
-        <img
-          src="/images/logo2.PNG"
-          alt="Oro Verde"
-          className="pointer-events-none absolute right-5 top-1/2 z-[5] hidden h-auto max-h-[72vh] w-[clamp(220px,34vw,520px)] -translate-y-1/2 object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:block"
-        />
+        <div className="pointer-events-none absolute right-5 top-1/2 z-[5] hidden w-[clamp(260px,38vw,580px)] -translate-y-1/2 flex-col items-center gap-3 md:flex">
+          <img
+            src="/images/logo2.PNG"
+            alt="Oro Verde"
+            className="h-auto max-h-[62vh] w-full object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+          />
+          <p className="w-full text-center font-display text-3xl font-semibold leading-tight tracking-wide text-[#E3C987] drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)] lg:text-4xl xl:text-5xl" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+            {language === 'ar' ? 'كنوز أصيلة من تونس' : language === 'fr' ? 'Trésors authentiques de Tunisie' : 'Authentic Treasures from Tunisia'}
+          </p>
+        </div>
 
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-5 py-24 sm:px-10 lg:px-16">
           <div className="max-w-2xl space-y-6">
@@ -73,9 +78,6 @@ export const HomeView: React.FC = () => {
             >
               {t.hero.headline}
             </h1>
-            <p className="font-display text-2xl font-semibold leading-tight tracking-wide text-[#E3C987] sm:text-3xl" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-              {language === 'ar' ? <>كنوز أصيلة<br />من تونس</> : language === 'fr' ? <>Trésors authentiques<br />de Tunisie</> : <>Authentic<br />Treasures from<br />Tunisia</>}
-            </p>
             <p className="max-w-xl text-base leading-relaxed text-[#EAE5DA] sm:text-lg">
               {t.hero.subheadline}
             </p>
