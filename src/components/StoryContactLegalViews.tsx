@@ -9,52 +9,9 @@ import {
 } from '../data/sectionGalleries.ts';
 import { SectionGallery } from './SectionGallery.tsx';
 
-export const StoryView: React.FC = () => {
-  const { t } = useApp();
+export const StoryView: React.FC = () => <LegacyProductionView />;
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-14">
-      <div className="max-w-3xl space-y-3">
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#182018]">
-          {t.story.title}
-        </h1>
-        <p className="text-base sm:text-lg text-[#5B6358] leading-relaxed">{t.story.subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-        <div className="lg:col-span-6">
-          <SectionGallery items={ABOUT_GALLERY} variant="fill" />
-        </div>
-        <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
-          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.story.p1Title}</h2>
-            <p className="text-sm text-[#475145] leading-relaxed">{t.story.p1Body}</p>
-          </div>
-          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.story.p2Title}</h2>
-            <p className="text-sm text-[#475145] leading-relaxed">{t.story.p2Body}</p>
-          </div>
-          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.story.p3Title}</h2>
-            <p className="text-sm text-[#475145] leading-relaxed">{t.story.p3Body}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-lg p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {t.home.processSteps.map((s) => (
-          <div key={s.step} className="space-y-2">
-            <div className="font-mono text-sm font-semibold text-[#9A7B3E] tabular-nums">{s.step}</div>
-            <h3 className="text-base font-semibold text-[#182018]">{s.title}</h3>
-            <p className="text-sm text-[#5B6358] leading-relaxed">{s.body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export const ProductionView: React.FC = () => {
+const LegacyProductionView: React.FC = () => {
   const { navigate, t } = useApp();
 
   return (
@@ -172,6 +129,107 @@ export const ProductionView: React.FC = () => {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+};
+
+export const ProductionView: React.FC = () => {
+  const { language, navigate } = useApp();
+  const content = {
+    fr: {
+      eyebrow: "L’huile d’olive Oro Verde", title: "Nos huiles d’olive",
+      intro: "Des variétés méditerranéennes sélectionnées, des profils aromatiques distincts et des présentations pensées pour préserver la qualité de chaque huile.",
+      varietyTitle: "Six variétés, six expressions du terroir", varietyIntro: "Découvrez les cultivars présents dans notre sélection. Leur profil varie selon le terroir, la maturité des olives et les conditions de récolte.",
+      names: ["Chetoui", "Chemlali", "Arbequina", "Arbosana", "Koroneiki", "Oueslati"],
+      descriptions: ["Variété tunisienne au caractère affirmé, souvent marquée par des notes végétales et une belle structure.", "Grande variété tunisienne, appréciée pour son profil doux et sa polyvalence au quotidien.", "Variété espagnole généralement souple et fruitée, aux notes d’amande et de pomme.", "Variété espagnole équilibrée, au fruité délicat et à l’amertume modérée.", "Variété grecque au fruité expressif, pouvant révéler des notes herbacées et une belle vivacité.", "Variété tunisienne traditionnelle, reconnue pour son identité aromatique et son lien au terroir."],
+      blendTitle: "Nos assemblages", blendIntro: "Trois profils d’intensité pour accompagner différents usages culinaires. La composition de chaque assemblage dépend des lots disponibles.",
+      blendNames: ["Délicat", "Medium", "Intense"], blendDescriptions: ["Fruité doux et souple, avec une amertume et un piquant très légers. Idéal pour les salades, les légumes et les poissons délicats.", "Équilibre entre fruité, amertume et ardence. Polyvalent en cuisine comme à table.", "Fruité vert plus marqué, avec des notes amères et piquantes affirmées. À apprécier sur les plats de caractère et en finition."],
+      packTitle: "Nos emballages", packIntro: "Le conditionnement est choisi pour protéger l’huile de la lumière et faciliter son usage et son transport.",
+      packNames: ["Verre", "PET alimentaire", "Bidons métalliques"], packDescriptions: ["Une présentation soignée. Le verre teinté ou opaque aide à limiter l’exposition à la lumière.", "Léger et pratique. Utiliser uniquement des contenants certifiés pour le contact alimentaire.", "Solides et opaques, adaptés au stockage et au transport lorsqu’ils sont prévus pour l’huile alimentaire."],
+      note: "Les formats et assemblages réellement disponibles peuvent varier selon la récolte et le stock.", shop: "Voir les huiles disponibles"
+    },
+    ar: {
+      eyebrow: "زيت الزيتون أوروفردي", title: "زيوت الزيتون لدينا",
+      intro: "أصناف متوسطية مختارة وخصائص ذوقية متنوعة وطرق تعبئة تراعي حماية جودة الزيت.",
+      varietyTitle: "ستة أصناف، وست بصمات من الأرض", varietyIntro: "تعرّفوا على أصناف الزيتون ضمن تشكيلتنا. وتتأثر خصائصها بالمنطقة ودرجة نضج الثمار وظروف القطف.",
+      names: ["الشتوي Chetoui", "الشملالي Chemlali", "Arbequina", "Arbosana", "Koroneiki", "الوسلاتي Oueslati"],
+      descriptions: ["صنف تونسي بطابع واضح، يتميز غالباً بنفحات نباتية وبنية ذوقية متوازنة.", "من أبرز الأصناف التونسية، بطابع لطيف واستعمالات متعددة.", "صنف إسباني بطابع فاكهي ناعم، قد تظهر فيه نكهات اللوز والتفاح.", "صنف إسباني متوازن، بطابع فاكهي رقيق ومرارة معتدلة.", "صنف يوناني بنكهة فاكهية واضحة ونفحات عشبية محتملة.", "صنف تونسي تقليدي يرتبط بهوية المنطقة وخصائصها العطرية."],
+      blendTitle: "خلطات زيت الزيتون", blendIntro: "ثلاث درجات من الشدة لتناسب استعمالات مختلفة. وتتحدد تركيبة كل خلطة وفق الدفعات المتوفرة.",
+      blendNames: ["خفيف Délicat", "متوسط Medium", "قوي Intense"], blendDescriptions: ["نكهة فاكهية لطيفة مع مرارة وحرارة خفيفتين جداً. مناسب للسلطات والخضروات والأسماك.", "توازن بين النكهة الفاكهية والمرارة والحرارة. مناسب للاستعمال اليومي والطهي.", "نكهة خضراء قوية مع مرارة وحرارة أوضح، تناسب الأطباق الغنية وإضافة الزيت عند التقديم."],
+      packTitle: "طرق التعبئة والتغليف", packIntro: "نختار العبوة بما يساعد على حماية الزيت من الضوء ويسهّل استعماله ونقله.",
+      packNames: ["عبوات زجاجية", "عبوات PET غذائية", "صفائح معدنية"], packDescriptions: ["تقديم أنيق، ويساعد الزجاج الداكن أو المعتم على الحد من تعرض الزيت للضوء.", "خفيفة وعملية، على أن تكون مخصصة ومعتمدة لملامسة الأغذية.", "متينة ومعتمة، مناسبة للتخزين والنقل إذا كانت مخصصة لزيت الطعام."],
+      note: "قد تختلف الأحجام والخلطات المتاحة فعلياً حسب موسم الإنتاج والمخزون.", shop: "اكتشف الزيوت المتوفرة"
+    },
+    en: {
+      eyebrow: "Oro Verde olive oil", title: "Our olive oils",
+      intro: "Selected Mediterranean cultivars, distinctive sensory profiles and packaging designed to help protect each oil’s quality.",
+      varietyTitle: "Six cultivars, six expressions of terroir", varietyIntro: "Explore the cultivars represented in our range. Their character varies with growing area, fruit maturity and harvest conditions.",
+      names: ["Chetoui", "Chemlali", "Arbequina", "Arbosana", "Koroneiki", "Oueslati"],
+      descriptions: ["A Tunisian cultivar with a distinctive character, often showing green notes and a structured profile.", "A major Tunisian cultivar, valued for its softer character and everyday versatility.", "A Spanish cultivar known for a smooth, fruity profile with almond and apple notes.", "A Spanish cultivar with balanced fruitiness and moderate bitterness.", "A Greek cultivar with expressive fruitiness and possible herbal notes.", "A traditional Tunisian cultivar with an aromatic identity linked to its region."],
+      blendTitle: "Our blends", blendIntro: "Three intensity profiles for different culinary uses. Each blend’s composition depends on the lots available.",
+      blendNames: ["Delicate", "Medium", "Intense"], blendDescriptions: ["Soft fruitiness with very light bitterness and pungency. A match for salads, vegetables and delicate fish.", "A balanced combination of fruitiness, bitterness and pungency. Versatile for cooking and table use.", "A pronounced green-fruit profile with clear bitter and peppery notes, suited to robust dishes and finishing."],
+      packTitle: "Our packaging", packIntro: "Packaging is selected to help protect oil from light while making storage and transport practical.",
+      packNames: ["Glass", "Food-grade PET", "Metal tins"], packDescriptions: ["An elegant presentation. Tinted or opaque glass helps reduce exposure to light.", "Lightweight and practical. Use only containers certified for food contact.", "Durable and opaque, suitable for storage and transport when designed for food-grade olive oil."],
+      note: "Actual sizes and blends may vary with the harvest and available stock.", shop: "Explore available olive oils"
+    }
+  }[language];
+  const varietyImages = ["/images/IMG_8914.jpg", "/images/IMG_8907.jpg", "/images/IMG_8910.jpg", "/images/IMG_8914.jpg", "/images/IMG_8907.jpg", "/images/IMG_8910.jpg"];
+  const blendImages = ["/images/IMG_8917.jpg", "/images/IMG_8918.jpg", "/images/IMG_8919.jpg"];
+  const packImages = ["/images/IMG_8927.jpg", "/images/IMG_8922.jpg", "/images/IMG_8927.jpg"];
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+      <header className="relative overflow-hidden rounded-xl min-h-[350px] flex items-end bg-[#243728]">
+        <img src="/images/IMG_8914.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div className="relative z-10 max-w-3xl p-8 sm:p-12 space-y-3 text-white">
+          <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8D7AD]">{content.eyebrow}</p>
+          <h1 className="font-display text-4xl sm:text-6xl font-semibold">{content.title}</h1>
+          <p className="text-base sm:text-lg leading-relaxed text-white/90">{content.intro}</p>
+        </div>
+      </header>
+      <section className="space-y-7">
+        <div className="max-w-3xl space-y-2">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9A7B3E]">01 · Cultivars</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">{content.varietyTitle}</h2>
+          <p className="text-[#5B6358] leading-relaxed">{content.varietyIntro}</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {content.names.map((name, i) => <article key={name} className="bg-white border border-[#E6E1D6] rounded-lg overflow-hidden">
+            <img src={varietyImages[i]} alt="" className="w-full h-48 object-cover" loading="lazy" />
+            <div className="p-5 space-y-2"><h3 className="font-display text-xl font-semibold text-[#182018]">{name}</h3><p className="text-sm text-[#5B6358] leading-relaxed">{content.descriptions[i]}</p></div>
+          </article>)}
+        </div>
+      </section>
+      <section className="space-y-7">
+        <div className="max-w-3xl space-y-2">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9A7B3E]">02 · Blends</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">{content.blendTitle}</h2>
+          <p className="text-[#5B6358] leading-relaxed">{content.blendIntro}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {content.blendNames.map((name, i) => <article key={name} className="bg-white border border-[#E6E1D6] rounded-lg overflow-hidden">
+            <img src={blendImages[i]} alt="" className="w-full h-52 object-cover" loading="lazy" />
+            <div className="p-6 space-y-3"><span className="text-xs font-semibold tracking-[0.16em] text-[#9A7B3E]">0{i + 1}</span><h3 className="font-display text-2xl font-semibold text-[#182018]">{name}</h3><p className="text-sm text-[#5B6358] leading-relaxed">{content.blendDescriptions[i]}</p></div>
+          </article>)}
+        </div>
+      </section>
+      <section className="space-y-7">
+        <div className="max-w-3xl space-y-2">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9A7B3E]">03 · Packaging</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#182018]">{content.packTitle}</h2>
+          <p className="text-[#5B6358] leading-relaxed">{content.packIntro}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {content.packNames.map((name, i) => <article key={name} className="bg-white border border-[#E6E1D6] rounded-lg overflow-hidden">
+            <img src={packImages[i]} alt="" className="w-full h-56 object-cover" loading="lazy" />
+            <div className="p-6 space-y-2"><h3 className="font-display text-xl font-semibold text-[#182018]">{name}</h3><p className="text-sm text-[#5B6358] leading-relaxed">{content.packDescriptions[i]}</p></div>
+          </article>)}
+        </div>
+        <p className="text-xs text-[#777D72]">{content.note}</p>
+      </section>
+      <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-lg p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <p className="text-sm text-[#5B6358]">{content.note}</p>
+        <button type="button" onClick={() => navigate("/shop")} className="px-6 py-3 bg-[#283D2B] hover:bg-[#1E2F21] text-white text-sm font-semibold rounded-md transition-colors cursor-pointer">{content.shop}</button>
       </div>
     </div>
   );
