@@ -125,6 +125,30 @@ export const ProductionView: React.FC = () => {
         </div>
       </div>
 
+      {/* Cultivars, blends and packaging formats */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.productionPage.cultivarsTitle}</h2>
+            <div className="flex flex-wrap gap-2">
+              {t.productionPage.cultivars.map((cultivar) => <span key={cultivar} className="px-3 py-2 rounded-full bg-[#F4F1EA] text-sm text-[#283D2B]">{cultivar}</span>)}
+            </div>
+          </div>
+          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.productionPage.blendsTitle}</h2>
+            <div className="flex flex-wrap gap-2">
+              {t.productionPage.blends.map((blend) => <span key={blend} className="px-3 py-2 rounded-full bg-[#F4F1EA] text-sm text-[#283D2B]">{blend}</span>)}
+            </div>
+          </div>
+          <div className="bg-white border border-[#E6E1D6] rounded-lg p-6 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-[#182018]">{t.productionPage.packagingFormatsTitle}</h2>
+            <ul className="space-y-2 text-sm text-[#475145]">
+              {t.productionPage.packagingFormats.map((format) => <li key={format} className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#9A7B3E]" />{format}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* 4-Step Process & CTA */}
       <div className="bg-[#F4F1EA] border border-[#E6E1D6] rounded-lg p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
