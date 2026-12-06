@@ -25,7 +25,7 @@ const media = (
 /** Accueil — Hero principal : bouteilles et oliveraies */
 export const HOME_HERO_IMAGE: GalleryMediaItem = {
   id: 'home-hero-bottles',
-  src: '/src/assets/images/hero_olive_grove_bottles_1795829071020.jpg',
+  src: 'https://www.babnet.net/images/3b/6989eaa4c378a3.18651589_npelqmjhfiokg.jpg',
   alt: {
     fr: 'Bouteilles d’huile d’olive Oro Verde face aux oliveraies',
     ar: 'قوارير زيت الزيتون أوروفردي أمام بساتين الزيتون',
