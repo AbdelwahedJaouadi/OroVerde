@@ -140,13 +140,13 @@ export const ProductionView: React.FC = () => {
     fr: {
       eyebrow: "L’huile d’olive Oro Verde", title: "Nos huiles d’olive",
       intro: "Des variétés méditerranéennes sélectionnées, des profils aromatiques distincts et des présentations pensées pour préserver la qualité de chaque huile.",
-      varietyTitle: "Six variétés, six expressions du terroir", varietyIntro: "Découvrez les cultivars présents dans notre sélection. Leur profil varie selon le terroir, la maturité des olives et les conditions de récolte.",
+      varietyTitle: "Plus de 6 variétés d’huile d’olive · Nos Variétés", varietyIntro: "L’oléiculture a été au cœur de notre activité. Nous avons sélectionné des variétés méditerranéennes : Arbequina, Arbosana, Koroneiki, Chetoui et Chemlali.",
       names: ["Chetoui", "Chemlali", "Arbequina", "Arbosana", "Koroneiki", "Oueslati"],
       descriptions: ["Variété tunisienne au caractère affirmé, souvent marquée par des notes végétales et une belle structure.", "Grande variété tunisienne, appréciée pour son profil doux et sa polyvalence au quotidien.", "Variété espagnole généralement souple et fruitée, aux notes d’amande et de pomme.", "Variété espagnole équilibrée, au fruité délicat et à l’amertume modérée.", "Variété grecque au fruité expressif, pouvant révéler des notes herbacées et une belle vivacité.", "Variété tunisienne traditionnelle, reconnue pour son identité aromatique et son lien au terroir."],
-      blendTitle: "Nos assemblages", blendIntro: "Trois profils d’intensité pour accompagner différents usages culinaires. La composition de chaque assemblage dépend des lots disponibles.",
-      blendNames: ["Délicat", "Medium", "Intense"], blendDescriptions: ["Fruité doux et souple, avec une amertume et un piquant très légers. Idéal pour les salades, les légumes et les poissons délicats.", "Équilibre entre fruité, amertume et ardence. Polyvalent en cuisine comme à table.", "Fruité vert plus marqué, avec des notes amères et piquantes affirmées. À apprécier sur les plats de caractère et en finition."],
-      packTitle: "Nos emballages", packIntro: "Le conditionnement est choisi pour protéger l’huile de la lumière et faciliter son usage et son transport.",
-      packNames: ["Verre", "PET alimentaire", "Bidons métalliques"], packDescriptions: ["Une présentation soignée. Le verre teinté ou opaque aide à limiter l’exposition à la lumière.", "Léger et pratique. Utiliser uniquement des contenants certifiés pour le contact alimentaire.", "Solides et opaques, adaptés au stockage et au transport lorsqu’ils sont prévus pour l’huile alimentaire."],
+      blendTitle: "Choisissez par intensité · Nos coupages (blends) d’huile d’olive", blendIntro: "Découvrez nos coupages Délicat, Medium et Intense, selon vos préférences de fruité, d’amertume et de piquant.",
+      blendNames: ["Délicat", "Medium", "Intense"], blendDescriptions: ["Explorez votre côté douceur : une huile élégante et fine, au fruité doux et aux sensations d’amer et de piquant très légères.", "Un parfait équilibre, avec des notes d’amer et de piquant en parfaite harmonie.", "Un fruité intense de type vert, dominé par des notes prononcées d’amer et de piquant en parfait équilibre."],
+      packTitle: "Choisissez votre emballage · Nos emballages pour huile d’olive", packIntro: "Découvrez nos présentations en verre, PET alimentaires et emballages métalliques.",
+      packNames: ["Verre", "PET alimentaire", "Bidons métalliques"], packDescriptions: ["Opaques pour bien conserver l’huile, idéales pour les usages quotidiens à table et pour les cadeaux.", "Format économique et léger, à conserver à l’abri de la lumière.", "Opaques, adaptés à la conservation, au transport et aux voyages."],
       note: "Les formats et assemblages réellement disponibles peuvent varier selon la récolte et le stock.", shop: "Voir les huiles disponibles"
     },
     ar: {
@@ -174,13 +174,13 @@ export const ProductionView: React.FC = () => {
       note: "Actual sizes and blends may vary with the harvest and available stock.", shop: "Explore available olive oils"
     }
   }[language];
-  const varietyImages = ["/images/IMG_8914.jpg", "/images/IMG_8907.jpg", "/images/IMG_8910.jpg", "/images/IMG_8914.jpg", "/images/IMG_8907.jpg", "/images/IMG_8910.jpg"];
-  const blendImages = ["/images/IMG_8917.jpg", "/images/IMG_8918.jpg", "/images/IMG_8919.jpg"];
-  const packImages = ["/images/IMG_8927.jpg", "/images/IMG_8922.jpg", "/images/IMG_8927.jpg"];
+  const varietyImages = ["https://www.uthina.com.tn/wp-content/uploads/2019/12/Chetoui.png", "https://www.uthina.com.tn/wp-content/uploads/2020/01/Chemali.png", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Arbequina.png", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Arbosana.png", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Koroneiki.png", "https://www.uthina.com.tn/wp-content/uploads/2020/01/Oueslati-2.png"];
+  const blendImages = ["https://www.uthina.com.tn/wp-content/uploads/2019/12/D%C3%A9licat.jpg", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Medium.jpg", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Intense.jpg"];
+  const packImages = ["https://www.uthina.com.tn/wp-content/uploads/2019/12/En-Verre.png", "https://www.uthina.com.tn/wp-content/uploads/2019/12/Plastic.png", "https://www.uthina.com.tn/wp-content/uploads/2019/12/M%C3%A9talliques.png"];
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
       <header className="relative overflow-hidden rounded-xl min-h-[350px] flex items-end bg-[#243728]">
-        <img src="/images/IMG_8914.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <img src="https://www.uthina.com.tn/wp-content/uploads/2023/03/variete-pack-prestige.jpg" alt="Coffret Prestige d’huile d’olive" className="absolute inset-0 w-full h-full object-cover opacity-45" />
         <div className="relative z-10 max-w-3xl p-8 sm:p-12 space-y-3 text-white">
           <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8D7AD]">{content.eyebrow}</p>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold">{content.title}</h1>
