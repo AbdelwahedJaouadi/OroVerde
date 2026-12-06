@@ -51,7 +51,7 @@ const LegacyProductionView: React.FC = () => {
             <p className="text-sm text-[#475145] leading-relaxed">{t.productionPage.harvestBody}</p>
           </div>
           <div className="lg:col-span-7">
-            <SectionGallery items={HARVEST_GALLERY} />
+            <SectionGallery items={HARVEST_GALLERY} columns={3} />
           </div>
         </div>
 
