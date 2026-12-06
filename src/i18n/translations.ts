@@ -122,6 +122,12 @@ export const TRANSLATIONS: Record<
       millBody: string;
       storageTitle: string;
       storageBody: string;
+      cultivarsTitle: string;
+      cultivars: string[];
+      blendsTitle: string;
+      blends: string[];
+      packagingFormatsTitle: string;
+      packagingFormats: string[];
       ctaShop: string;
     };
     contact: {
@@ -431,6 +437,12 @@ export const TRANSLATIONS: Record<
       storageTitle: '3. Repos en cuve inox et mise en bouteille à la demande',
       storageBody:
         'L’huile décante naturellement en cuves en acier inoxydable inertées à l’azote, à l’abri de l’oxygène et de la lumière, avant d’être embouteillée en verre teinté ou céramique.',
+      cultivarsTitle: 'Nos variétés d’olives',
+      cultivars: ['Chetoui', 'Chemlali', 'Arbequina', 'Arbosana', 'Koroneiki', 'Oueslati'],
+      blendsTitle: 'Nos assemblages',
+      blends: ['Délicat', 'Medium', 'Intense'],
+      packagingFormatsTitle: 'Nos formats de conditionnement',
+      packagingFormats: ['Bouteilles en verre', 'PET alimentaire', 'Bidons métalliques'],
       ctaShop: 'Découvrir nos cuvées',
     },
     contact: {
@@ -754,6 +766,12 @@ export const TRANSLATIONS: Record<
       storageTitle: '3. الحفظ في خزانات فولاذية والتعبئة عند الطلب',
       storageBody:
         'يستقر الزيت طبيعياً في خزانات من الفولاذ المقاوم للصدأ محمية بالنيتروجين بعيداً عن الضوء والأكسجين، ثم يُعبأ في زجاج داكن أو خزف.',
+      cultivarsTitle: 'أصناف الزيتون لدينا',
+      cultivars: ['الشتوي (Chetoui)', 'الشملالي (Chemlali)', 'Arbequina', 'Arbosana', 'Koroneiki', 'الوسلاتي (Oueslati)'],
+      blendsTitle: 'توليفاتنا',
+      blends: ['خفيف (Délicat)', 'متوسط (Medium)', 'قوي (Intense)'],
+      packagingFormatsTitle: 'أنواع التعبئة',
+      packagingFormats: ['قوارير زجاجية', 'عبوات PET غذائية', 'صفائح معدنية'],
       ctaShop: 'تصفح منتجاتنا',
     },
     contact: {
@@ -1077,6 +1095,12 @@ export const TRANSLATIONS: Record<
       storageTitle: '3. Stainless Steel Resting & Small-Batch Bottling',
       storageBody:
         'Oil rests naturally in nitrogen-blanketed stainless tanks shielded from oxygen and UV light before small-batch bottling in dark glass or opaque ceramic.',
+      cultivarsTitle: 'Our Olive Varieties',
+      cultivars: ['Chetoui', 'Chemlali', 'Arbequina', 'Arbosana', 'Koroneiki', 'Oueslati'],
+      blendsTitle: 'Our Blends',
+      blends: ['Delicate', 'Medium', 'Intense'],
+      packagingFormatsTitle: 'Our Packaging Formats',
+      packagingFormats: ['Glass bottles', 'Food-grade PET', 'Metal tins'],
       ctaShop: 'Browse Our Olive Oils',
     },
     contact: {
