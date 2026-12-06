@@ -180,7 +180,7 @@ export const ProductionView: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
       <header className="relative overflow-hidden rounded-xl min-h-[350px] flex items-end bg-[#243728]">
-        <img src="https://www.uthina.com.tn/wp-content/uploads/2019/12/Arbequina.png" alt="Olives Arbequina et huile d’olive" className="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <img src="https://cdn.salla.sa/qQzbY/93dd56a7-90af-498d-9e3b-03fb3990cdd2-1000x545.45454545455-DuECyHhogkCh2ZDGJY0pNSrT5Io8kvP8VNK0onoe.jpg" alt="Huile d’olive, olives fraîches et oliveraie méditerranéenne" className="absolute inset-0 w-full h-full object-cover opacity-45" />
         <div className="relative z-10 max-w-3xl p-8 sm:p-12 space-y-3 text-white">
           <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#E8D7AD]">{content.eyebrow}</p>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold">{content.title}</h1>
